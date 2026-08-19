@@ -1,0 +1,47 @@
+services:
+  # Database PostgreSQL untuk Backend IAKA HUB 360
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: iaka_postgres_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: iaka_admin
+      POSTGRES_PASSWORD: iaka_secure_password_2026
+      POSTGRES_DB: iaka_hub_360
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iaka_admin -d iaka_hub_360"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Aplikasi Fullstack Next.js (Frontend & Backend API)
+  iaka-hub-360:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: iaka_hub_360_app
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://iaka_admin:iaka_secure_password_2026@postgres-db:5432/iaka_hub_360?schema=public
+      - NEXTAUTH_SECRET=iaka-hub-360-peruri-secret-key-2026
+      - NEXTAUTH_URL=http://localhost:3000
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:3000/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  postgres_data:
+    driver: local

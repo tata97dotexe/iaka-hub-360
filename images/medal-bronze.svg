@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80" fill="none">
+  <defs>
+    <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FED7AA"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
+    </linearGradient>
+    <linearGradient id="ribbonGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M35 15 L20 60 L38 52 L45 30 Z" fill="url(#ribbonGreen)"/>
+  <path d="M65 15 L80 60 L62 52 L55 30 Z" fill="url(#ribbonGreen)"/>
+
+  <circle cx="50" cy="58" r="30" fill="url(#bronzeGrad)" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="50" cy="58" r="24" stroke="#451A03" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+
+  <text x="50" y="67" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="24" fill="#451A03" text-anchor="middle">
+    3
+  </text>
+</svg>

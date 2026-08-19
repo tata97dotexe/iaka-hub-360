@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80" fill="none">
+  <defs>
+    <linearGradient id="peruriBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#003580"/>
+      <stop offset="100%" stop-color="#0052CC"/>
+    </linearGradient>
+  </defs>
+  
+  <g transform="translate(15, 12)">
+    <rect x="2" y="2" width="52" height="52" rx="12" fill="url(#peruriBlue)" />
+    <path d="M28 10 L44 28 L28 46 L12 28 Z" fill="#FFFFFF" opacity="0.9" />
+    <path d="M28 16 L38 28 L28 40 L18 28 Z" fill="url(#peruriBlue)" />
+    <circle cx="28" cy="28" r="4" fill="#FFFFFF"/>
+  </g>
+
+  <text x="82" y="47" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="900" font-size="28" fill="#0A192F" letter-spacing="0.04em">
+    PERURI
+  </text>
+  
+  <text x="83" y="63" font-family="'Inter', sans-serif" font-weight="600" font-size="9" fill="#64748B" letter-spacing="0.12em">
+    PERUM PERCETAKAN UANG RI
+  </text>
+</svg>

@@ -1,0 +1,174 @@
+// Prisma Schema for IAKA HUB 360° PERURI
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(uuid())
+  npk         String   @unique
+  email       String   @unique
+  name        String
+  password    String   // Plain or bcrypt hash
+  role        String   // 'innovator' | 'jury' | 'reviewer' | 'admin_psp' | 'admin_it'
+  roleLabel   String
+  unit        String
+  phone       String?
+  avatar      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  scores      EvaluationScore[]
+}
+
+model Proposal {
+  id                  String   @id @default(uuid())
+  kode                String   @unique
+  tahun               Int
+  periodeId           String   @default("PER-2026")
+  judul               String
+  tema                String
+  kategori            String
+  unitPengusul        String
+  unitPenerap         String?
+  inovator            String
+  inovatorEmail       String?
+  timMembers          String?  // JSON stringified array or comma separated
+  ringkasan           String
+  masalah             String?
+  manfaat             String?
+  costBenefit         String?
+  statusLomba         String   // 'Draft' | 'Submitted' | 'Screening' | 'Review' | 'Pemenang Gold' | 'Pemenang Silver' | etc.
+  statusImplementasi  String   // 'Planned' | 'Pilot' | 'Rollout' | 'Replicated' | 'Completed' | 'Not Started'
+  visibility          String   @default("Public Internal") // 'Public Approved' | 'Internal Restricted' | 'Public Internal'
+  viewCount           Int      @default(0)
+  downloadCount       Int      @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  files               ProposalFile[]
+  events              ProposalEvent[]
+  scores              EvaluationScore[]
+  implementationPlan  ImplementationPlan?
+}
+
+model ProposalFile {
+  id          String   @id @default(uuid())
+  proposalId  String
+  proposal    Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  nama        String
+  jenis       String   // 'Proposal (PDF)' | 'Makalah (PDF)' | 'Slide Presentasi (PPTX)' | 'Data Pendukung (XLSX)'
+  ukuran      String
+  path        String?  // Storage path / URL
+  visibility  String   @default("Public Approved")
+  version     String   @default("v1.0")
+  uploadedAt  DateTime @default(now())
+}
+
+model ProposalEvent {
+  id          String   @id @default(uuid())
+  proposalId  String
+  proposal    Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  tanggal     DateTime @default(now())
+  event       String
+  user        String
+  keterangan  String?
+}
+
+model EvaluationScore {
+  id                    String   @id @default(uuid())
+  proposalId            String
+  proposal              Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  judgeId               String
+  judge                 User     @relation(fields: [judgeId], references: [id], onDelete: Cascade)
+  judgeName             String
+  kebaruanGagasan       Float    @default(0) // Bobot 25%
+  dampakNilaiTambah     Float    @default(0) // Bobot 30%
+  metodologiSolusi      Float    @default(0) // Bobot 20%
+  efisiensiBiaya        Float    @default(0) // Bobot 15%
+  kualitasPresentasi    Float    @default(0) // Bobot 10%
+  nilaiAgregat          Float    @default(0) // Calculated total 0-100
+  catatanFeedback       String?
+  statusPenilaian       String   @default("Draft") // 'Draft' | 'Submitted' | 'Finalized'
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model ComplianceSimilarity {
+  id                  String   @id @default(uuid())
+  proposalAId         String
+  proposalAKode       String
+  proposalAJudul      String
+  proposalBId         String
+  proposalBKode       String
+  proposalBJudul      String
+  similarityScore     Float    // Persentase 0 - 100
+  overlapKeywords     String   // Comma separated keywords
+  statusTindakan      String   @default("Pending Screening") // 'Pending Screening' | 'Lolos Screening' | 'Ditandai Plagiat' | 'Perlu Klarifikasi'
+  catatanReviewer     String?
+  reviewerName        String?
+  checkedAt           DateTime @default(now())
+  resolvedAt          DateTime?
+}
+
+model ImplementationPlan {
+  id                    String   @id @default(uuid())
+  proposalId            String   @unique
+  proposal              Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  phase                 String   @default("Planned") // 'Planned' | 'Pilot' | 'Rollout' | 'Replicated' | 'Closed'
+  targetDate            DateTime?
+  actualDate            DateTime?
+  pic                   String?
+  benefitTahunan        Float    @default(0) // Rp per tahun
+  replicationPotential  String?
+  currentProgress       Int      @default(0) // 0 - 100 %
+  notes                 String?
+  updatedAt             DateTime @updatedAt
+}
+
+model VirtualFolder {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  path        String
+  description String?
+  fileCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model MasterData {
+  id          String   @id @default(uuid())
+  category    String   // 'unit' | 'tema' | 'kategori' | 'periode' | 'kriteria' | 'rollout_stage' | 'notification_template'
+  code        String
+  name        String
+  value       String?
+  description String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  timestamp   DateTime @default(now())
+  actor       String   // NPK & Nama User
+  action      String   // 'LOGIN' | 'SUBMIT_PROPOSAL' | 'SCORE_INPUT' | 'SIMILARITY_CHECK' | 'SYNC_MASTER_DATA' | 'UPDATE_SETTINGS'
+  target      String   // Proposal Kode, Setting Key, dll.
+  details     String?  // JSON details
+  ipAddress   String?  @default("127.0.0.1")
+  severity    String   @default("INFO") // 'INFO' | 'WARNING' | 'CRITICAL'
+}
+
+model SystemSetting {
+  id          String   @id @default(uuid())
+  section     String   // 'General' | 'Security' | 'Evaluation' | 'Similarity' | 'Workflow' | 'Notification' | 'Branding' | 'Period' | 'Backup'
+  key         String   @unique
+  value       String   // String / JSON
+  description String?
+  updatedAt   DateTime @updatedAt
+}
