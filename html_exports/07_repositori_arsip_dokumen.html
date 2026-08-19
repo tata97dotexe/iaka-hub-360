@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07 - Repositori Dokumen &amp; Safe Storage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-navy: #0A192F;
+      --brand-blue: #0052CC;
+      --bg-body: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-light: #E2E8F0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-primary); }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    .top-nav { background: #0A192F; color: #FFF; padding: 0.5rem 1.5rem; font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center; }
+    .top-nav a { color: #60A5FA; text-decoration: none; font-weight: 600; margin-left: 0.75rem; }
+
+    .navbar { height: 64px; background: #FFF; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .brand-title { font-size: 1.25rem; font-weight: 800; color: #0A192F; }
+
+    .container { max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem; display: flex; flex-direction: column; gap: 1.75rem; }
+    .card { background: #FFF; border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-card); }
+
+    .table-card { background: #FFF; border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    th { background: #F8FAFC; text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-light); font-weight: 700; color: var(--text-secondary); }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-light); }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <div><strong>IAKA HUB 360° UI/UX Showcase</strong> &bull; Halaman 07 / 10</div>
+    <div>
+      <a href="06_implementasi_replikasi.html">&larr; Implementasi</a>
+      <a href="08_master_data_sync_admin_it.html">Halaman Selanjutnya: Master Data &rarr;</a>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="brand-title">IAKA HUB 360°</div>
+      <span style="background: #EFF6FF; color: #1D4ED8; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.71875rem; font-weight: 700;">📂 ARSIP DOKUMEN &amp; REPOSITORI</span>
+    </div>
+    <div style="font-size: 0.8125rem; color: var(--text-secondary);">Total Dokumen Aman: <strong>1.420 Berkas (SHA-256 Verifikasi)</strong></div>
+  </header>
+
+  <main class="container">
+    <div>
+      <h1 style="font-size: 1.6rem; font-weight: 800;">Repositori Dokumen Inovasi &amp; Arsip Terproteksi</h1>
+      <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.2rem;">Penyimpanan terpusat makalah, slide presentasi, dan berita acara sidang juri dengan verifikasi integritas kriptografi.</p>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="card" style="padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div style="display: flex; gap: 0.75rem;">
+        <select style="padding: 0.45rem 0.85rem; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.8125rem;">
+          <option>Semua Tahun (2026, 2025, 2024)</option>
+          <option>Periode 2026</option>
+          <option>Periode 2025</option>
+        </select>
+        <select style="padding: 0.45rem 0.85rem; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.8125rem;">
+          <option>Semua Jenis Berkas (Makalah, Slide, BA)</option>
+        </select>
+      </div>
+      <input type="text" placeholder="Cari kode file atau hash SHA-256..." style="padding: 0.45rem 0.85rem; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.8125rem; width: 280px;">
+    </div>
+
+    <!-- Document Table -->
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>ID File</th>
+            <th>Nama Berkas Dokumen</th>
+            <th>Terkait Proposal</th>
+            <th>Ukuran</th>
+            <th>Integritas SHA-256</th>
+            <th>Status Virus</th>
+            <th style="text-align: right;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color: var(--brand-blue);">DOC-2026-091</strong></td>
+            <td><strong>Makalah_Inspeksi_AI_Final.pdf</strong></td>
+            <td>IAKA-2026-SUB-012</td>
+            <td>4.2 MB</td>
+            <td><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; background: #F1F5F9; padding: 0.15rem 0.4rem; border-radius: 4px;">e3b0c44298fc1c14...</code></td>
+            <td><span style="color: #047857; font-weight: 700; font-size: 0.71875rem;">✓ Clean</span></td>
+            <td style="text-align: right;">
+              <button style="background: #EFF6FF; color: #0052CC; border: 1px solid #BFDBFE; padding: 0.3rem 0.7rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; cursor: pointer;">Unduh</button>
+            </td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--brand-blue);">DOC-2026-092</strong></td>
+            <td><strong>Slide_Presentasi_Sidang_Juri.pptx</strong></td>
+            <td>IAKA-2026-SUB-012</td>
+            <td>12.1 MB</td>
+            <td><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; background: #F1F5F9; padding: 0.15rem 0.4rem; border-radius: 4px;">8f4b23194a02bc77...</code></td>
+            <td><span style="color: #047857; font-weight: 700; font-size: 0.71875rem;">✓ Clean</span></td>
+            <td style="text-align: right;">
+              <button style="background: #EFF6FF; color: #0052CC; border: 1px solid #BFDBFE; padding: 0.3rem 0.7rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; cursor: pointer;">Unduh</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

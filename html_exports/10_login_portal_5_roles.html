@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 - Login Portal &amp; 5 Role Quick-Select Preset</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-navy: #0A192F;
+      --brand-blue: #0052CC;
+      --bg-body: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-light: #E2E8F0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0A192F 0%, #112240 100%); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    .top-nav { background: rgba(0,0,0,0.3); color: #FFF; padding: 0.5rem 1.5rem; font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center; }
+    .top-nav a { color: #60A5FA; text-decoration: none; font-weight: 600; margin-left: 0.75rem; }
+
+    .login-container { max-width: 960px; margin: auto; padding: 2rem 1.5rem; width: 100%; }
+    .auth-card { background: #FFFFFF; border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-card); }
+
+    .role-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; margin: 1.5rem 0; }
+    @media (max-width: 800px) { .role-grid { grid-template-columns: 1fr 1fr; } }
+
+    .role-card { border: 2px solid #E2E8F0; border-radius: var(--radius-md); padding: 0.85rem; text-align: center; cursor: pointer; transition: all 0.2s ease; }
+    .role-card:hover { border-color: var(--brand-blue); background: #EFF6FF; }
+    .role-active { border-color: var(--brand-blue); background: #EFF6FF; }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <div><strong>IAKA HUB 360° UI/UX Showcase</strong> &bull; Halaman 10 / 10</div>
+    <div>
+      <a href="09_pengaturan_sistem_audit.html">&larr; Pengaturan Sistem</a>
+      <a href="01_beranda_publik.html">Kembali ke Beranda Publik &rarr;</a>
+    </div>
+  </div>
+
+  <div class="login-container">
+    <div class="auth-card">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="font-size: 1.75rem; font-weight: 800; color: #0A192F;">IAKA HUB 360°</div>
+        <div style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.25rem;">Portal Repositori Inovasi &amp; Kaizen PERURI — Single Sign-On Intranet</div>
+      </div>
+
+      <div>
+        <label style="font-size: 0.8125rem; font-weight: 700; color: var(--text-secondary);">PILIH ROLE AKSES SIMULASI CEPAT:</label>
+        
+        <div class="role-grid">
+          <!-- 1. Inovator -->
+          <div class="role-card role-active">
+            <div style="font-size: 1.25rem;">🟢</div>
+            <div style="font-size: 0.75rem; font-weight: 800; color: #047857; margin-top: 0.25rem;">INOVATOR</div>
+            <div style="font-size: 0.6875rem; color: var(--text-secondary);">NP: 108422</div>
+          </div>
+
+          <!-- 2. Juri -->
+          <div class="role-card">
+            <div style="font-size: 1.25rem;">🟣</div>
+            <div style="font-size: 0.75rem; font-weight: 800; color: #7C3AED; margin-top: 0.25rem;">DEWAN JURI</div>
+            <div style="font-size: 0.6875rem; color: var(--text-secondary);">NP: 104519</div>
+          </div>
+
+          <!-- 3. Reviewer -->
+          <div class="role-card">
+            <div style="font-size: 1.25rem;">🔍</div>
+            <div style="font-size: 0.75rem; font-weight: 800; color: #0D9488; margin-top: 0.25rem;">REVIEWER</div>
+            <div style="font-size: 0.6875rem; color: var(--text-secondary);">NP: 106830</div>
+          </div>
+
+          <!-- 4. Admin PSP -->
+          <div class="role-card">
+            <div style="font-size: 1.25rem;">📌</div>
+            <div style="font-size: 0.75rem; font-weight: 800; color: #DB2777; margin-top: 0.25rem;">ADMIN PSP</div>
+            <div style="font-size: 0.6875rem; color: var(--text-secondary);">NP: 102144</div>
+          </div>
+
+          <!-- 5. Admin IT -->
+          <div class="role-card">
+            <div style="font-size: 1.25rem;">🛡️</div>
+            <div style="font-size: 0.75rem; font-weight: 800; color: #D97706; margin-top: 0.25rem;">ADMIN IT</div>
+            <div style="font-size: 0.6875rem; color: var(--text-secondary);">NP: 101007</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="max-width: 440px; margin: auto; display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
+        <div>
+          <label style="display: block; font-size: 0.8125rem; font-weight: 700; margin-bottom: 0.35rem;">Nomor Pokok (NP) / Email Korporat</label>
+          <input type="text" value="108422" style="width: 100%; padding: 0.6rem 0.85rem; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.875rem;">
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 0.8125rem; font-weight: 700; margin-bottom: 0.35rem;">Kata Sandi (Password)</label>
+          <input type="password" value="••••••••••••" style="width: 100%; padding: 0.6rem 0.85rem; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.875rem;">
+        </div>
+
+        <button style="background: var(--brand-blue); color: #FFF; border: none; padding: 0.75rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.9375rem; cursor: pointer; margin-top: 0.5rem;">
+          Masuk ke Portal IAKA HUB 360°
+        </button>
+
+        <div style="text-align: center; font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">
+          🔒 Terkoneksi dengan LDAP / Active Directory Kepegawaian PERURI
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

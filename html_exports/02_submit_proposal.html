@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 - Submit Proposal &amp; Riwayat Submission (Inovator)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-navy: #0A192F;
+      --brand-blue: #0052CC;
+      --brand-violet: #6C5CE7;
+      --bg-body: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-light: #E2E8F0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-primary); }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    .top-nav { background: #0A192F; color: #FFF; padding: 0.5rem 1.5rem; font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center; }
+    .top-nav a { color: #60A5FA; text-decoration: none; font-weight: 600; margin-left: 0.75rem; }
+
+    .navbar { height: 64px; background: #FFF; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .brand-title { font-size: 1.25rem; font-weight: 800; color: #0A192F; }
+
+    .container { max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem; display: flex; flex-direction: column; gap: 1.75rem; }
+
+    /* Tabs */
+    .tabs-header { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--border-light); padding-bottom: 0.5rem; }
+    .tab-btn { padding: 0.6rem 1.25rem; border-radius: var(--radius-sm); border: none; font-weight: 700; font-size: 0.875rem; cursor: pointer; }
+    .tab-active { background: var(--brand-blue); color: #FFF; }
+    .tab-inactive { background: transparent; color: var(--text-secondary); }
+
+    /* Banner Edit Draft */
+    .alert-banner { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1D4ED8; padding: 0.85rem 1.25rem; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; }
+
+    /* 2:1 Form Grid */
+    .form-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+    @media (max-width: 900px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .card { background: #FFF; border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-card); }
+    .form-group { margin-bottom: 1.15rem; }
+    .form-label { display: block; font-size: 0.8125rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem; }
+    .form-control { width: 100%; padding: 0.6rem 0.85rem; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.875rem; font-family: inherit; }
+    .form-control:focus { border-color: var(--brand-blue); outline: none; box-shadow: 0 0 0 3px rgba(0,82,204,0.15); }
+
+    /* File Dropzone */
+    .dropzone { border: 2px dashed #93C5FD; background: #F8FAFC; border-radius: var(--radius-md); padding: 1.5rem; text-align: center; cursor: pointer; margin-bottom: 1rem; }
+    .dropzone:hover { background: #EFF6FF; border-color: var(--brand-blue); }
+
+    /* Table */
+    .table-card { background: #FFF; border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    th { background: #F8FAFC; text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-light); font-weight: 700; color: var(--text-secondary); }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-light); }
+    
+    .badge { display: inline-flex; align-items: center; padding: 0.2rem 0.6rem; border-radius: var(--radius-full); font-size: 0.71875rem; font-weight: 700; }
+    .badge-draft { background: #EFF6FF; color: #1D4ED8; }
+    .badge-screen { background: #FEF3C7; color: #D97706; }
+    .badge-locked { background: #F1F5F9; color: #64748B; }
+
+    .btn-action-edit { background: #2563EB; color: #FFF; border: none; padding: 0.3rem 0.7rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; font-size: 0.75rem; }
+    .btn-action-rev { background: #D97706; color: #FFF; border: none; padding: 0.3rem 0.7rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <div><strong>IAKA HUB 360° UI/UX Showcase</strong> &bull; Halaman 02 / 10</div>
+    <div>
+      <a href="01_beranda_publik.html">&larr; Beranda</a>
+      <a href="03_monitoring_status.html">Halaman Selanjutnya: Monitoring Status &rarr;</a>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="brand-title">IAKA HUB 360°</div>
+      <span style="background: #ECFDF5; color: #047857; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.71875rem; font-weight: 700;">🟢 INOVATOR (Andi Pratama - 108422)</span>
+    </div>
+    <div style="font-size: 0.8125rem; color: var(--text-secondary);">Unit: Divisi Percetakan Uang Kertas</div>
+  </header>
+
+  <main class="container">
+    <div>
+      <h1 style="font-size: 1.6rem; font-weight: 800;">Submit Proposal Inovasi &amp; Riwayat Submission</h1>
+      <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.2rem;">Form pengajuan gagasan inovasi / kaizen dan riwayat dokumen yang telah diajukan.</p>
+    </div>
+
+    <!-- Alert Draft Mode Banner -->
+    <div class="alert-banner">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span>📝</span>
+        <span><strong>Mode Edit Draft Aktif:</strong> Anda sedang memperbarui draft <code>IAKA-2026-DFT-04</code>. Klik <em>Simpan Draft</em> atau <em>Submit Resmi</em> di bawah.</span>
+      </div>
+      <button style="background: transparent; border: 1px solid #93C5FD; color: #1D4ED8; padding: 0.25rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 700; cursor: pointer;">Batal Edit</button>
+    </div>
+
+    <!-- Form Grid -->
+    <div class="form-grid">
+      <!-- Main Form Left -->
+      <div class="card">
+        <h3 style="font-size: 1.1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-light); padding-bottom: 0.5rem;">Informasi Proposal &amp; Tim Inovator</h3>
+        
+        <div class="form-group">
+          <label class="form-label">Judul Proposal Inovasi / Kaizen *</label>
+          <input type="text" class="form-control" value="Sistem Otomasi Inspeksi Kualitas Uang Kertas Berbasis Computer Vision AI">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Nama Tim / Gugus Inovasi *</label>
+            <input type="text" class="form-control" value="Tim Visionary Tech">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ketua Tim (Perwakilan Kelompok) *</label>
+            <input type="text" class="form-control" value="Andi Pratama (108422)" readonly style="background: #F1F5F9;">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Anggota Tim (Maks. 4 Orang)</label>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+            <span style="background: #EFF6FF; color: #1D4ED8; padding: 0.25rem 0.6rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700;">Budi Santoso (108423) &times;</span>
+            <span style="background: #EFF6FF; color: #1D4ED8; padding: 0.25rem 0.6rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700;">Siti Rahmawati (108424) &times;</span>
+          </div>
+          <input type="text" class="form-control" placeholder="Ketik nama atau NP anggota lalu tekan Enter...">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Tema Lomba *</label>
+            <select class="form-control">
+              <option>Digital Security &amp; Smart Printing Tech (2026)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kategori Gagasan *</label>
+            <select class="form-control">
+              <option>Inovasi Proses (Efisiensi &amp; Kualitas)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Ringkasan Eksekutif Gagasan (Abstract) *</label>
+          <textarea class="form-control" rows="3">Penerapan kamera line-scan 8K dengan model deep learning terintegrasi PLC mesin cetak untuk deteksi mikrodistorsi tinta secara real-time.</textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button style="background: #F1F5F9; color: var(--text-primary); border: 1px solid var(--border-light); padding: 0.6rem 1.25rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer;">Simpan Sebagai Draft</button>
+          <button style="background: var(--brand-blue); color: #FFF; border: none; padding: 0.6rem 1.5rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer;">Submit Proposal Resmi</button>
+        </div>
+      </div>
+
+      <!-- File Uploaders Right -->
+      <div class="card">
+        <h3 style="font-size: 1.1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-light); padding-bottom: 0.5rem;">Unggah Berkas Naskah</h3>
+        
+        <label class="form-label">1. Makalah Lengkap (Format PDF, Maks 20MB) *</label>
+        <div class="dropzone">
+          <div style="font-size: 1.5rem;">📄</div>
+          <div style="font-size: 0.8125rem; font-weight: 700; margin-top: 0.25rem;">makalah_inspeksi_ai_v2.pdf</div>
+          <div style="font-size: 0.75rem; color: #10B981; font-weight: 600;">✓ Terunggah (4.2 MB)</div>
+        </div>
+
+        <label class="form-label">2. Slide Presentasi (Format PPTX/PDF, Maks 20MB) *</label>
+        <div class="dropzone">
+          <div style="font-size: 1.5rem;">📊</div>
+          <div style="font-size: 0.8125rem; font-weight: 700; margin-top: 0.25rem;">slide_pitching_iaka_2026.pptx</div>
+          <div style="font-size: 0.75rem; color: #10B981; font-weight: 600;">✓ Terunggah (12.1 MB)</div>
+        </div>
+
+        <div style="background: #EFF6FF; border: 1px solid #BFDBFE; padding: 0.75rem; border-radius: var(--radius-sm); font-size: 0.75rem; color: #1E40AF; line-height: 1.45;">
+          🔒 <strong>Proteksi NLP &amp; Similarity:</strong> Seluruh berkas akan dipindai otomatis terhadap arsip IAKA 2024-2025 guna menjamin orisinalitas gagasan.
+        </div>
+      </div>
+    </div>
+
+    <!-- Riwayat Submission Table -->
+    <div>
+      <h2 style="font-size: 1.25rem; margin-top: 1rem;">Riwayat Submission Naskah</h2>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Judul Proposal</th>
+              <th>Tim Inovator</th>
+              <th>Tahun</th>
+              <th>Status Lomba</th>
+              <th>Kelengkapan</th>
+              <th style="text-align: right;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color: var(--brand-blue);">IAKA-2026-DFT-04</strong></td>
+              <td><strong>Sistem Otomasi Inspeksi Kualitas Uang Kertas AI</strong></td>
+              <td>Tim Visionary Tech</td>
+              <td>2026</td>
+              <td><span class="badge badge-draft">Draft (Belum Disubmit)</span></td>
+              <td>60%</td>
+              <td style="text-align: right;">
+                <button class="btn-action-edit">Edit Draft</button>
+                <button style="background: #EF4444; color: #FFF; border: none; padding: 0.3rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 700; cursor: pointer;">Hapus</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--brand-blue);">IAKA-2026-SUB-012</strong></td>
+              <td>Optimalisasi Tinta Cetak Sekuriti High-Viscosity</td>
+              <td>Gugus Green Ink</td>
+              <td>2026</td>
+              <td><span class="badge badge-screen">Screening Similarity (24%)</span></td>
+              <td>100%</td>
+              <td style="text-align: right;">
+                <button class="btn-action-rev">Revisi Berkas</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--brand-blue);">IAKA-2025-WIN-001</strong></td>
+              <td>Implementasi IoT Predictive Maintenance Intaglio</td>
+              <td>Tim Presisi 4.0</td>
+              <td>2025</td>
+              <td><span class="badge" style="background: #ECFDF5; color: #047857;">Pemenang Gold (2025)</span></td>
+              <td>100%</td>
+              <td style="text-align: right;">
+                <span class="badge badge-locked">🔒 Terkunci</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IAKA HUB 360° — Master UI/UX Frontend HTML Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-navy: #0A192F;
+      --brand-blue: #0052CC;
+      --bg-body: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-light: #E2E8F0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-primary); }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .header-bar {
+      background: linear-gradient(135deg, #0A192F 0%, #112240 60%, #0052CC 100%);
+      color: #FFF;
+      padding: 2rem 2.5rem;
+      border-bottom: 3px solid #0052CC;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .screen-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .screen-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+      border-color: #93C5FD;
+    }
+
+    .screen-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      background: #EFF6FF;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .screen-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .screen-desc {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-open {
+      background: var(--brand-blue);
+      color: #FFF;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      text-align: center;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-bar">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <h1 style="font-size: 1.75rem; font-weight: 800;">IAKA HUB 360°</h1>
+          <span style="background: #F5F3FF; color: #6C5CE7; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.6875rem; font-weight: 800;">PERURI ENTERPRISE</span>
+        </div>
+        <p style="color: #CBD5E1; margin-top: 0.35rem; font-size: 0.9375rem;">
+          Daftar Lengkap 10 File Frontend HTML Standalone untuk Pratinjau UI/UX, Google Stitch &amp; Presentasi.
+        </p>
+      </div>
+      <div>
+        <span style="background: rgba(255,255,255,0.15); padding: 0.5rem 1rem; border-radius: var(--radius-md); font-size: 0.8125rem;">
+          📁 Lokasi Folder: <code>html_exports/</code>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 style="font-size: 1.25rem;">Pilih Halaman untuk Membuka Tampilan UI/UX:</h2>
+
+    <div class="screen-grid">
+
+      <!-- 01 -->
+      <a href="01_beranda_publik.html" class="screen-card">
+        <div>
+          <span class="screen-num">SCREEN 01</span>
+          <h3 class="screen-title">Beranda Publik &amp; Repository</h3>
+          <p class="screen-desc">Hero Banner, Metrik, Hall of Fame Podium 2026 (Top 3 Juara &amp; Harapan), dan Katalog 2 Kolom.</p>
+        </div>
+        <div class="btn-open">Buka Halaman 01 &rarr;</div>
+      </a>
+
+      <!-- 02 -->
+      <a href="02_submit_proposal.html" class="screen-card">
+        <div>
+          <span class="screen-num">SCREEN 02</span>
+          <h3 class="screen-title">Submit Proposal (Inovator)</h3>
+          <p class="screen-desc">Form 2:1 Tim Inovasi, Dropzone PDF/PPTX, Mode Edit Draft, dan Riwayat Submission Naskah.</p>
+        </div>
+        <div class="btn-open">Buka Halaman 02 &rarr;</div>
+      </a>
+
+      <!-- 03 -->
+      <a href="03_monitoring_status.html" class="screen-card">
+        <div>
+          <span class="screen-num">SCREEN 03</span>
+          <h3 class="screen-title">Monitoring Status Submission</h3>
+          <p class="screen-desc">Live Stepper Timeline 6 Tahap, Radar Skor Orisinalitas NLP, dan Log Catatan Reviewer.</p>
+        </div>
+        <div class="btn-open">Buka Halaman 03 &rarr;</div>
+      </a>
+
+      <!-- 04 -->
+      <a href="04_penilaian_pemenang_juri.html" class="screen-card">
+        <div>
+          <span class="screen-num">SCREEN 04</span>
+          <h3 class="screen-title">Penilaian Rubrik Dewan Juri</h3>
+          <p class="screen-desc">Slider 4 Kriteria Penilaian, Kalkulasi Skor Agregat (80%+20%), dan Klasemen 16 Besar Finalis.</p>
+        </div>
+        <div class="btn-open">Buka Halaman 04 &rarr;</div>
+      </a>
+
+      <!-- 05 -->
+      <a href="05_compliance_similarity.html" class="screen-card">
+        <div>
+          <span class="screen-num">SCREEN 05</span>
+          <h3 class="screen-title">Compliance &amp; Similarity NLP</h3>
+          <p class="screen-desc">Komparasi Naskah 2026 vs Arsip 2024 Side-by-Side Diff dan Keputusan Verdict Reviewer.</p>
+        </div>
+        <div class="btn-open">Buka Halaman 05 &rarr;</div>
+      </a>
+
+      <!-- 06 -->
+      <a href="06_implementasi_replikasi.html" class="screen-card">
+        <div>
+          <span class="screen-num">SCREEN 06</span>
+          <h3 class="screen-title">Implementasi &amp; Replikasi</h3>
+          <p class="screen-desc">Kanban Pipeline 4 Tahap (Planned &rarr; Pilot &rarr; Rollout &rarr; Replicated) &amp; ROI Tracker Rp 3.42 M/Th.</p>
+        </div>
+        <div class="btn-open">Buka Halaman 06 &rarr;</div>
+      </a>
+
+      <!-- 07 -->
+      <a href="07_repositori_arsip_dokumen.html" class="screen-card">
+        <div>
+          <span class="screen-num">SCREEN 07</span>
+          <h3 class="screen-title">Repositori &amp; Arsip Dokumen</h3>
+          <p class="screen-desc">Filter multi-periode, tabel berkas makalah/slide, dan verifikasi checksum integritas SHA-256.</p>
+        </div>
+        <div class="btn-open">Buka Halaman 07 &rarr;</div>
+      </a>
+
+      <!-- 08 -->
+      <a href="08_master_data_sync_admin_it.html" class="screen-card">
+        <div>
+          <span class="screen-num">SCREEN 08</span>
+          <h3 class="screen-title">Master Data &amp; Disaster Recovery</h3>
+          <p class="screen-desc">Otoritas eksklusif Admin IT, 8 kelompok data referensi, dan 1-Click Toggle Status (● Aktif / ○ Nonaktif).</p>
+        </div>
+        <div class="btn-open">Buka Halaman 08 &rarr;</div>
+      </a>
+
+      <!-- 09 -->
+      <a href="09_pengaturan_sistem_audit.html" class="screen-card">
+        <div>
+          <span class="screen-num">SCREEN 09</span>
+          <h3 class="screen-title">Pengaturan Sistem &amp; Audit Trail</h3>
+          <p class="screen-desc">9 Panel Konfigurasi Kebijakan Lomba dan Jejak Audit Aktivitas (Audit Trail) Anti-Manipulasi.</p>
+        </div>
+        <div class="btn-open">Buka Halaman 09 &rarr;</div>
+      </a>
+
+      <!-- 10 -->
+      <a href="10_login_portal_5_roles.html" class="screen-card">
+        <div>
+          <span class="screen-num">SCREEN 10</span>
+          <h3 class="screen-title">Login Portal 5 Role Presets</h3>
+          <p class="screen-desc">Single Sign-On Intranet PERURI dengan tombol cepat 5 Role (Inovator, Juri, Reviewer, Admin PSP, Admin IT).</p>
+        </div>
+        <div class="btn-open">Buka Halaman 10 &rarr;</div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer style="background: #FFF; border-top: 1px solid var(--border-light); padding: 1.5rem; text-align: center; font-size: 0.8125rem; color: var(--text-secondary); margin-top: 3rem;">
+    Copyright &copy; 2026 <strong>PERURI (Perum Percetakan Uang Republik Indonesia)</strong>. Hak Cipta Dilindungi Undang-Undang.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 - Penilaian Juri &amp; Klasemen 16 Besar Pemenang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-navy: #0A192F;
+      --brand-blue: #0052CC;
+      --brand-violet: #6C5CE7;
+      --bg-body: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-light: #E2E8F0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-primary); }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    .top-nav { background: #0A192F; color: #FFF; padding: 0.5rem 1.5rem; font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center; }
+    .top-nav a { color: #60A5FA; text-decoration: none; font-weight: 600; margin-left: 0.75rem; }
+
+    .navbar { height: 64px; background: #FFF; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .brand-title { font-size: 1.25rem; font-weight: 800; color: #0A192F; }
+
+    .container { max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem; display: flex; flex-direction: column; gap: 1.75rem; }
+    .card { background: #FFF; border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-card); }
+
+    .grid-form { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; }
+    @media (max-width: 900px) { .grid-form { grid-template-columns: 1fr; } }
+
+    /* Sliders */
+    .slider-box { margin-bottom: 1.25rem; }
+    .slider-header { display: flex; justify-content: space-between; font-size: 0.8125rem; font-weight: 700; margin-bottom: 0.35rem; }
+    input[type=range] { width: 100%; accent-color: var(--brand-blue); height: 6px; }
+
+    /* Table */
+    .table-card { background: #FFF; border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    th { background: #F8FAFC; text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-light); font-weight: 700; color: var(--text-secondary); }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-light); }
+
+    .btn-export { background: #047857; color: #FFF; border: none; padding: 0.5rem 1.25rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.8125rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <div><strong>IAKA HUB 360° UI/UX Showcase</strong> &bull; Halaman 04 / 10</div>
+    <div>
+      <a href="03_monitoring_status.html">&larr; Monitoring Status</a>
+      <a href="05_compliance_similarity.html">Halaman Selanjutnya: Compliance &amp; Similarity &rarr;</a>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="brand-title">IAKA HUB 360°</div>
+      <span style="background: #F5F3FF; color: #7C3AED; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.71875rem; font-weight: 700;">🟣 DEWAN JURI (Dr. Ir. Hendro Wicaksono)</span>
+    </div>
+    <button class="btn-export" onclick="alert('Export Rekap Nilai ke Microsoft Excel (.xlsx)')">
+      📊 Export Excel Rekap Nilai Juri
+    </button>
+  </header>
+
+  <main class="container">
+    <div>
+      <h1 style="font-size: 1.6rem; font-weight: 800;">Penilaian Rubrik Dewan Juri &amp; Klasemen 16 Besar</h1>
+      <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.2rem;">Input skor 4 kriteria evaluasi dan penetapan Top 3 Juara serta Top 3 Harapan 2026.</p>
+    </div>
+
+    <!-- Scoring Form & Live Calc Grid -->
+    <div class="grid-form">
+      <!-- Form Input Sliders -->
+      <div class="card">
+        <h3 style="font-size: 1.1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-light); padding-bottom: 0.5rem;">
+          Lembar Penilaian: <span style="color: var(--brand-blue);">IAKA-2026-SUB-012</span>
+        </h3>
+
+        <div class="slider-box">
+          <div class="slider-header">
+            <span>1. Kebaruan &amp; Orisinalitas Gagasan (Bobot 30%)</span>
+            <span style="color: var(--brand-blue); font-size: 0.9375rem;">95 / 100</span>
+          </div>
+          <input type="range" min="0" max="100" value="95">
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-header">
+            <span>2. Metodologi &amp; Rancang Bangun Solusi (Bobot 25%)</span>
+            <span style="color: var(--brand-blue); font-size: 0.9375rem;">90 / 100</span>
+          </div>
+          <input type="range" min="0" max="100" value="90">
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-header">
+            <span>3. Dampak Nilai Tambah &amp; Efisiensi Biaya ROI (Bobot 25%)</span>
+            <span style="color: var(--brand-blue); font-size: 0.9375rem;">92 / 100</span>
+          </div>
+          <input type="range" min="0" max="100" value="92">
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-header">
+            <span>4. Kualitas Presentasi &amp; Bukti Uji Lab (Bobot 20%)</span>
+            <span style="color: var(--brand-blue); font-size: 0.9375rem;">90 / 100</span>
+          </div>
+          <input type="range" min="0" max="100" value="90">
+        </div>
+
+        <div style="margin-top: 1rem;">
+          <label style="display: block; font-size: 0.8125rem; font-weight: 700; margin-bottom: 0.35rem;">Catatan Dewan Juri untuk Inovator</label>
+          <textarea style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.8125rem; font-family: inherit;" rows="2">Solusi sangat matang, model computer vision presisi tinggi. Disarankan untuk segera dipatenkan dan direplikasi ke unit percetakan dokumen sekuriti lainnya.</textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+          <button style="background: var(--brand-blue); color: #FFF; border: none; padding: 0.55rem 1.25rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer;">Simpan Nilai Juri</button>
+        </div>
+      </div>
+
+      <!-- Live Calculation Card Right -->
+      <div class="card" style="background: linear-gradient(135deg, #0A192F, #112240); color: #FFF;">
+        <h3 style="font-size: 1.1rem; color: #60A5FA; margin-bottom: 1rem;">Kalkulasi Skor Agregat</h3>
+        
+        <div style="text-align: center; padding: 1.5rem 0;">
+          <div style="font-size: 3.5rem; font-weight: 800; color: #F59E0B;">92.4</div>
+          <div style="font-size: 0.875rem; color: #CBD5E1; font-weight: 600;">Predikat: 🥇 JUARA 1 EMAS (KANDIDAT)</div>
+        </div>
+
+        <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1rem; font-size: 0.75rem; color: #94A3B8; line-height: 1.6;">
+          <div>📐 <strong>Formula Skor Akhir:</strong></div>
+          <div style="color: #FFF;"><code>Skor = (80% &times; Nilai Naskah) + (20% &times; Nilai Presentasi)</code></div>
+          <div style="margin-top: 0.5rem;">Sidang pleno tertutup akan mengesahkan peringkat akhir seluruh 16 besar finalis.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Klasemen 16 Besar Leaderboard -->
+    <div>
+      <h2 style="font-size: 1.25rem; margin-top: 1rem;">Klasemen Sementara 16 Besar (8 Inovasi + 8 Kaizen)</h2>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Peringkat</th>
+              <th>Kode</th>
+              <th>Judul Proposal</th>
+              <th>Kategori</th>
+              <th>Ketua Tim</th>
+              <th>Skor Naskah</th>
+              <th>Skor Akhir</th>
+              <th>Penetapan Juara</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #FEF3C7;">
+              <td><strong>🥇 1</strong></td>
+              <td><strong>IAKA-2026-SUB-012</strong></td>
+              <td><strong>Sistem Otomasi Inspeksi Kualitas Uang Kertas AI</strong></td>
+              <td>Inovasi Proses</td>
+              <td>Andi Pratama</td>
+              <td>92.8</td>
+              <td><strong style="color: #B45309;">92.4</strong></td>
+              <td><span style="background: #F59E0B; color: #FFF; padding: 0.2rem 0.6rem; border-radius: 9999px; font-weight: 700; font-size: 0.71875rem;">Juara 1 Gold</span></td>
+            </tr>
+            <tr>
+              <td><strong>🥈 2</strong></td>
+              <td><strong>IAKA-2026-SUB-005</strong></td>
+              <td>Optimalisasi Tinta Cetak Sekuriti High-Viscosity</td>
+              <td>Inovasi Produk</td>
+              <td>Budi Santoso</td>
+              <td>88.5</td>
+              <td><strong>89.1</strong></td>
+              <td><span style="background: #94A3B8; color: #FFF; padding: 0.2rem 0.6rem; border-radius: 9999px; font-weight: 700; font-size: 0.71875rem;">Juara 2 Silver</span></td>
+            </tr>
+            <tr>
+              <td><strong>🥉 3</strong></td>
+              <td><strong>IAKA-2026-SUB-019</strong></td>
+              <td>Kaizen Preventive Maintenance Mesin Intaglio IoT</td>
+              <td>Kaizen</td>
+              <td>Siti Rahmawati</td>
+              <td>86.0</td>
+              <td><strong>86.7</strong></td>
+              <td><span style="background: #D97706; color: #FFF; padding: 0.2rem 0.6rem; border-radius: 9999px; font-weight: 700; font-size: 0.71875rem;">Juara 3 Bronze</span></td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td>IAKA-2026-SUB-044</td>
+              <td>Secure QR Dynamic Micro-Pattern Ijazah Digital</td>
+              <td>Bisnis Digital</td>
+              <td>Rizky Darmawan</td>
+              <td>85.2</td>
+              <td><strong>85.5</strong></td>
+              <td><span style="background: #F5F3FF; color: #7C3AED; padding: 0.2rem 0.6rem; border-radius: 9999px; font-weight: 700; font-size: 0.71875rem;">Top 3 Harapan</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
