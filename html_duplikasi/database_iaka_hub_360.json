@@ -1,0 +1,242 @@
+{
+  "system": {
+    "name": "IAKA HUB 360°",
+    "organization": "PERURI (Perum Percetakan Uang Republik Indonesia)",
+    "year": 2026,
+    "theme": "Security-Grade Modernism"
+  },
+  "users": [
+    {
+      "id": "USR-001",
+      "npk": "108422",
+      "name": "Andi Pratama, S.T.",
+      "email": "andi.pratama@peruri.co.id",
+      "role": "innovator",
+      "roleLabel": "Inovator (Ketua Tim)",
+      "unit": "Divisi Produksi Uang RI",
+      "phone": "081234567890",
+      "teamName": "Tim Visionary Peruri",
+      "avatar": "AP",
+      "allowedModules": ["Dashboard IAKA", "Submit Proposal", "Monitoring Status"]
+    },
+    {
+      "id": "USR-002",
+      "npk": "104519",
+      "name": "Dr. Ir. Hendro Wicaksono, M.Sc.",
+      "email": "hendro.w@peruri.co.id",
+      "role": "jury",
+      "roleLabel": "Dewan Juri IAKA",
+      "unit": "Direktorat Operasi",
+      "phone": "081198765432",
+      "avatar": "HW",
+      "allowedModules": ["Dashboard IAKA", "Penilaian & Pemenang"]
+    },
+    {
+      "id": "USR-003",
+      "npk": "106830",
+      "name": "Dr. Pratomo, S.Kom., M.T.",
+      "email": "pratomo.comp@peruri.co.id",
+      "role": "reviewer",
+      "roleLabel": "Reviewer Compliance & Screening",
+      "unit": "Divisi Pengawasan Internal & Mutu",
+      "phone": "081345678901",
+      "avatar": "PR",
+      "allowedModules": ["Dashboard IAKA", "Monitoring Status", "Repository IAKA", "Compliance & Similarity"]
+    },
+    {
+      "id": "USR-004",
+      "npk": "102144",
+      "name": "Bambang Hariyanto, S.E.",
+      "email": "admin.psp@peruri.co.id",
+      "role": "admin_psp",
+      "roleLabel": "Admin PSP (Pengembangan Sistem & Prosedur)",
+      "unit": "Divisi Pengembangan Sistem & Prosedur (PSP)",
+      "phone": "081211223344",
+      "avatar": "BH",
+      "allowedModules": ["Dashboard IAKA", "Repository IAKA", "Implementasi & Replikasi", "Laporan & Analisa", "Arsip Dokumen"]
+    },
+    {
+      "id": "USR-005",
+      "npk": "101007",
+      "name": "Fajar Nugraha, S.Kom.",
+      "email": "sysadmin@peruri.co.id",
+      "role": "admin_it",
+      "roleLabel": "Admin IT (Super Administrator)",
+      "unit": "Divisi IT Enterprise & Infrastruktur",
+      "phone": "081100110011",
+      "avatar": "FN",
+      "allowedModules": ["Dashboard IAKA", "Submit Proposal", "Monitoring Status", "Repository IAKA", "Penilaian & Pemenang", "Compliance & Similarity", "Implementasi & Replikasi", "Laporan & Analisa", "Arsip Dokumen", "Master Data & Sync", "Pengaturan Sistem"]
+    }
+  ],
+  "proposals": [
+    {
+      "id": "IAKA-2024-045",
+      "kode": "IAKA-2024-045",
+      "judul": "Optimasi Parameter Reaksi pada Proses Produksi Kertas Security",
+      "tahun": 2024,
+      "periodeNama": "IAKA 2024",
+      "tema": "Produksi",
+      "kategori": "Produksi",
+      "unitPengusul": "Divisi Produksi Kertas",
+      "unitPenerap": "Divisi Produksi Kertas",
+      "inovator": "Tim Kertas Prima",
+      "ringkasan": "Inovasi untuk meningkatkan yield dan menurunkan cacat produksi kertas security.",
+      "masalah": "Tingginya variasi parameter suhu dan reaksi kimia pada proses pembuburan pulp kertas sekuriti.",
+      "manfaat": "Meningkatkan yield produksi kertas sekuriti hingga 98.4% dan mengurangi limbah scrap serat.",
+      "costBenefit": "Investasi: Rp 120 Juta | Efisiensi: Rp 1.45 Miliar/tahun",
+      "statusLomba": "Pemenang",
+      "statusImplementasi": "Implemented",
+      "visibility": "Public Approved",
+      "completeness": 100,
+      "similarityScore": 10,
+      "similarityLevel": "Rendah",
+      "tags": ["Kertas Security", "Produksi", "Yield", "Optimasi"],
+      "files": [
+        { "id": "F-045-1", "nama": "Slide_Deck_Optimasi.pptx", "jenis": "Slide Deck (PPTX)", "ukuran": "8.5 MB", "checksum": "sha256:d8a9f0e1c2b3", "scanStatus": "Clean" },
+        { "id": "F-045-2", "nama": "Makalah_Optimasi.pdf", "jenis": "Makalah (PDF)", "ukuran": "4.2 MB", "checksum": "sha256:a1b2c3d4e5f6", "scanStatus": "Clean" }
+      ]
+    },
+    {
+      "id": "IAKA-2023-018",
+      "kode": "IAKA-2023-018",
+      "judul": "Penghematan Energi Listrik pada Sistem HVAC di Gedung PERURI",
+      "tahun": 2023,
+      "periodeNama": "IAKA 2023",
+      "tema": "Utilities",
+      "kategori": "Utilities",
+      "unitPengusul": "Divisi Umum & Fasilitas",
+      "unitPenerap": "Divisi Umum & Fasilitas",
+      "inovator": "Tim Efisiensi Energi",
+      "ringkasan": "Mengurangi konsumsi energi dengan optimalisasi setting dan jadwal operasional.",
+      "masalah": "Sistem chiller beroperasi dengan setpoint konstan tanpa adaptasi terhadap beban occupancy.",
+      "manfaat": "Menekan konsumsi daya HVAC hingga 22% dan mengurangi emisi karbon gedung PERURI.",
+      "costBenefit": "Investasi: Rp 75 Juta | Penghematan: Rp 860 Juta/tahun",
+      "statusLomba": "Implemented",
+      "statusImplementasi": "Implemented",
+      "visibility": "Public Approved",
+      "completeness": 100,
+      "similarityScore": 8,
+      "similarityLevel": "Rendah",
+      "tags": ["Energi", "HVAC", "Green Industry", "Efisiensi"],
+      "files": [
+        { "id": "F-018-1", "nama": "Slide_HVAC_Optimization.pptx", "jenis": "Slide Deck (PPTX)", "ukuran": "6.2 MB", "checksum": "sha256:b2c3d4e5f6a7", "scanStatus": "Clean" }
+      ]
+    },
+    {
+      "id": "IAKA-2025-003",
+      "kode": "IAKA-2025-003",
+      "judul": "AI-Powered Defect Detection pada Lini Cetak Intaglio",
+      "tahun": 2025,
+      "periodeNama": "IAKA 2025",
+      "tema": "Digitalisasi & Otomasi",
+      "kategori": "Digitalisasi & Otomasi",
+      "unitPengusul": "Divisi Produksi Uang RI",
+      "unitPenerap": "Divisi Produksi Uang RI",
+      "inovator": "Tim Digital Vision",
+      "ringkasan": "Penerapan computer vision dan deep learning untuk deteksi cacat cetak intaglio secara real-time.",
+      "masalah": "Inspeksi visual manual memiliki akurasi 92% dan throughput terbatas.",
+      "manfaat": "Meningkatkan akurasi deteksi ke 99.7% dan mempercepat inspeksi 5x lipat.",
+      "costBenefit": "Investasi: Rp 850 Juta | Efisiensi: Rp 3.2 Miliar/tahun",
+      "statusLomba": "Review",
+      "statusImplementasi": "Pilot",
+      "visibility": "Public Approved",
+      "completeness": 85,
+      "similarityScore": 15,
+      "similarityLevel": "Rendah",
+      "tags": ["AI", "Computer Vision", "Intaglio", "Otomasi"],
+      "files": [
+        { "id": "F-003-1", "nama": "Proposal_AI_Defect_Detection.pdf", "jenis": "Makalah (PDF)", "ukuran": "12.1 MB", "checksum": "sha256:c3d4e5f6a7b8", "scanStatus": "Clean" }
+      ]
+    },
+    {
+      "id": "IAKA-2024-022",
+      "kode": "IAKA-2024-022",
+      "judul": "Sistem Tracking Logistik Berbasis IoT untuk Distribusi Produk Security",
+      "tahun": 2024,
+      "periodeNama": "IAKA 2024",
+      "tema": "Logistik",
+      "kategori": "Logistik",
+      "unitPengusul": "Divisi Logistik & Pengiriman",
+      "unitPenerap": "Divisi Logistik & Pengiriman",
+      "inovator": "Tim Smart Logistics",
+      "ringkasan": "Implementasi sensor IoT dan GPS tracking untuk monitoring real-time distribusi produk sekuriti.",
+      "masalah": "Keterlambatan pengiriman 12% dan kehilangan informasi kondisi produk selama transit.",
+      "manfaat": "Mengurangi keterlambatan ke 2% dan menjamin integritas produk dengan monitoring suhu & kelembaban.",
+      "costBenefit": "Investasi: Rp 450 Juta | Efisiensi: Rp 1.8 Miliar/tahun",
+      "statusLomba": "Juara 2",
+      "statusImplementasi": "Rollout",
+      "visibility": "Public Approved",
+      "completeness": 100,
+      "similarityScore": 12,
+      "similarityLevel": "Rendah",
+      "tags": ["IoT", "Logistik", "GPS", "Smart Security"],
+      "files": []
+    },
+    {
+      "id": "IAKA-2025-011",
+      "kode": "IAKA-2025-011",
+      "judul": "Digitalisasi Workflow Approval Dokumen Internal dengan E-Signature",
+      "tahun": 2025,
+      "periodeNama": "IAKA 2025",
+      "tema": "Support",
+      "kategori": "Support",
+      "unitPengusul": "Divisi SDM & Umum",
+      "unitPenerap": "Seluruh Divisi",
+      "inovator": "Tim Paperless Office",
+      "ringkasan": "Penerapan e-signature dan workflow digital untuk menggantikan approval dokumen berbasis kertas.",
+      "masalah": "Proses approval manual memakan waktu rata-rata 5 hari kerja per dokumen.",
+      "manfaat": "Mempercepat proses approval ke 4 jam dan menghemat 80% penggunaan kertas.",
+      "costBenefit": "Investasi: Rp 200 Juta | Efisiensi: Rp 680 Juta/tahun",
+      "statusLomba": "Submitted",
+      "statusImplementasi": "Planned",
+      "visibility": "Public Approved",
+      "completeness": 70,
+      "similarityScore": 22,
+      "similarityLevel": "Sedang",
+      "tags": ["E-Signature", "Workflow", "Paperless", "Efisiensi"],
+      "files": []
+    }
+  ],
+  "evaluationCriteria": [
+    { "id": "C1", "name": "Orisinalitas & Kebaruan Ide", "weight": 25, "maxScore": 100 },
+    { "id": "C2", "name": "Kelayakan Implementasi Teknis & Operasional", "weight": 25, "maxScore": 100 },
+    { "id": "C3", "name": "Dampak Finansial & Efisiensi Cost Saving", "weight": 30, "maxScore": 100 },
+    { "id": "C4", "name": "Keberlanjutan & Potensi Replikasi Pabrik", "weight": 20, "maxScore": 100 }
+  ],
+  "implementationPlans": [
+    {
+      "id": "IMP-2024-001",
+      "proposalId": "IAKA-2024-045",
+      "phase": "Replicated",
+      "progress": 100,
+      "costImplementasi": 120000000,
+      "benefitTahunan": 1450000000,
+      "targetSelesai": "2024-12-31"
+    },
+    {
+      "id": "IMP-2024-002",
+      "proposalId": "IAKA-2024-022",
+      "phase": "Rollout",
+      "progress": 75,
+      "costImplementasi": 450000000,
+      "benefitTahunan": 1800000000,
+      "targetSelesai": "2025-03-31"
+    },
+    {
+      "id": "IMP-2025-001",
+      "proposalId": "IAKA-2025-003",
+      "phase": "Pilot",
+      "progress": 40,
+      "costImplementasi": 850000000,
+      "benefitTahunan": 3200000000,
+      "targetSelesai": "2025-11-30"
+    }
+  ],
+  "kpiStats": {
+    "totalInovasi": 1248,
+    "tahunPelaksanaan": 12,
+    "karyaPemenang": 186,
+    "replikasiPabrik": 412,
+    "costSaving": "Rp 18.5 Miliar"
+  }
+}

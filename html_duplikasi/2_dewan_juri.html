@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAKA HUB 360° — Khusus Dewan Juri IAKA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-navy: #0A192F; --brand-blue: #0052CC; --brand-violet: #6C5CE7;
+      --bg-main: #F4F6FB; --bg-card: #FFFFFF; --border-light: #E2E8F0;
+      --text-primary: #0F172A; --text-secondary: #475569;
+      --gold: #F59E0B; --gold-bg: #FEF3C7;
+      --radius-sm: 8px; --radius-md: 12px; --radius-full: 9999px;
+      --font-heading: 'Outfit', sans-serif; --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg-main); color: var(--text-primary); }
+    .header { background: #FFF; border-bottom: 1px solid var(--border-light); padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .sidebar { width: 260px; background: var(--brand-navy); color: #FFF; min-height: 100vh; padding: 1rem 0.5rem; }
+    .nav-btn { width: 100%; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: var(--radius-sm); color: #CBD5E1; text-align: left; margin-bottom: 0.25rem; font-size: 0.85rem; font-weight: 500; border: none; background: none; cursor: pointer; }
+    .nav-btn:hover { background: rgba(255,255,255,0.06); color: #FFF; }
+    .nav-btn.active { background: var(--brand-violet); color: #FFF; font-weight: 700; }
+    .content { flex: 1; padding: 2rem; max-width: 1200px; }
+    .card { background: #FFF; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .btn { padding: 0.625rem 1.25rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.875rem; border: none; cursor: pointer; }
+    .btn-violet { background: var(--brand-violet); color: #FFF; }
+  </style>
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+  <header class="header">
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.2rem; color: var(--brand-navy);">IAKA HUB 360°</span>
+      <span style="background: #EFEFFD; color: #6C5CE7; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: var(--radius-full);">DEWAN JURI</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <div style="width: 28px; height: 28px; border-radius: 50%; background: #6C5CE7; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;">HW</div>
+      <div>
+        <div style="font-size: 0.8rem; font-weight: 700;">Dr. Ir. Hendro Wicaksono, M.Sc.</div>
+        <div style="font-size: 0.65rem; color: #6C5CE7; font-weight: 700;">NP: 104519 • Dewan Juri IAKA</div>
+      </div>
+    </div>
+  </header>
+
+  <div style="display: flex; flex: 1;">
+    <aside class="sidebar">
+      <div style="padding: 0.5rem 1rem 1rem; font-size: 0.75rem; color: #94A3B8; font-weight: 700;">HAK AKSES DEWAN JURI</div>
+      <button class="nav-btn active" onclick="showTab('tab-eval', this)">🏆 Penilaian & Klasemen</button>
+      <button class="nav-btn" onclick="showTab('tab-dashboard', this)">🏠 Dashboard IAKA</button>
+    </aside>
+
+    <main class="content">
+      <div id="tab-eval" class="tab-pane">
+        <div class="card">
+          <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.25rem;">⚖️ Rubrik Penilaian Sidang Pleno Juri</h2>
+          <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Proposal: <strong>IAKA-2025-003 — AI-Powered Defect Detection</strong></p>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.875rem;">
+                <span>1. Orisinalitas (Bobot 25%)</span>
+                <span id="s1" style="color: var(--brand-violet); font-weight: 800;">90</span>
+              </div>
+              <input type="range" min="1" max="100" value="90" style="width: 100%;" oninput="calc()" id="r1" />
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.875rem;">
+                <span>2. Kelayakan Teknis (Bobot 25%)</span>
+                <span id="s2" style="color: var(--brand-violet); font-weight: 800;">92</span>
+              </div>
+              <input type="range" min="1" max="100" value="92" style="width: 100%;" oninput="calc()" id="r2" />
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.875rem;">
+                <span>3. Dampak Finansial (Bobot 30%)</span>
+                <span id="s3" style="color: var(--brand-violet); font-weight: 800;">95</span>
+              </div>
+              <input type="range" min="1" max="100" value="95" style="width: 100%;" oninput="calc()" id="r3" />
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.875rem;">
+                <span>4. Potensi Replikasi (Bobot 20%)</span>
+                <span id="s4" style="color: var(--brand-violet); font-weight: 800;">88</span>
+              </div>
+              <input type="range" min="1" max="100" value="88" style="width: 100%;" oninput="calc()" id="r4" />
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+            <span style="font-weight: 700;">Skor Tertimbang:</span>
+            <span id="total" style="font-size: 1.5rem; font-weight: 900; color: var(--brand-violet);">91.6 / 100</span>
+          </div>
+          <button class="btn btn-violet" style="width: 100%; margin-top: 1rem;" onclick="alert('Penilaian sidang pleno tersimpan!')">Kirim Penilaian Sidang Pleno</button>
+        </div>
+      </div>
+
+      <div id="tab-dashboard" class="tab-pane" style="display: none;">
+        <div class="card">
+          <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1rem;">🏆 Klasemen Sementara Dewan Juri</h2>
+          <div style="padding: 1rem; background: var(--gold-bg); border-radius: var(--radius-sm); border: 1px solid var(--gold); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-weight: 800;">#1 Optimasi Parameter Kertas Security</div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">Tim Kertas Prima • Divisi Produksi Kertas</div>
+            </div>
+            <div style="font-size: 1.25rem; font-weight: 900; color: var(--gold);">96.8</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function calc() {
+      const v1 = Number(document.getElementById('r1').value);
+      const v2 = Number(document.getElementById('r2').value);
+      const v3 = Number(document.getElementById('r3').value);
+      const v4 = Number(document.getElementById('r4').value);
+      document.getElementById('s1').innerText = v1;
+      document.getElementById('s2').innerText = v2;
+      document.getElementById('s3').innerText = v3;
+      document.getElementById('s4').innerText = v4;
+      const t = (v1*0.25) + (v2*0.25) + (v3*0.30) + (v4*0.20);
+      document.getElementById('total').innerText = t.toFixed(1) + ' / 100';
+    }
+  </script>
+</body>
+</html>

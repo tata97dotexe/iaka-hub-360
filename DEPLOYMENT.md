@@ -86,3 +86,91 @@ Layanan yang aktif:
 | `/api/master-data` | GET, POST | Manajemen 8 kelompok data master |
 | `/api/settings` | GET, POST | Pengaturan 9 bagian sistem |
 | `/api/audit-logs` | GET, POST | Jejak audit aktivitas keamanan sistem |
+
+---
+
+## 6. Panduan Deployment ke Vercel (Next.js Fullstack / Production)
+
+Vercel adalah platform hosting optimal untuk arsitektur Next.js App Router dengan performa global Edge CDN.
+
+### Langkah 1: Push Repository ke GitHub / GitLab
+Pastikan seluruh perubahan terkini sudah di-commit dan di-push ke remote repository Git Anda:
+```bash
+git add .
+git commit -m "feat: setup deployment readiness for Vercel & Netlify"
+git push origin main
+```
+
+### Langkah 2: Import Proyek di Vercel Dashboard
+1. Buka [vercel.com](https://vercel.com) dan login dengan akun GitHub Anda.
+2. Klik **"Add New..."** > **"Project"**.
+3. Pilih repository `iaka-hub-360`.
+
+### Langkah 3: Konfigurasi Build & Environment
+- **Framework Preset**: `Next.js` (terdeteksi otomatis).
+- **Root Directory**: `./`
+- **Build Command**: `prisma generate && next build`
+- **Output Directory**: `.next` (default)
+- **Environment Variables**:
+  - `DATABASE_URL`: Masukkan URL koneksi PostgreSQL production (misalnya dari **Neon.tech**, **Supabase**, atau **Vercel Postgres**):
+    ```env
+    DATABASE_URL="postgresql://user:password@ep-sample-123.ap-southeast-1.aws.neon.tech/iaka_hub_360?sslmode=require"
+    ```
+  - `NEXTAUTH_SECRET` / `JWT_SECRET`: *(Opsional / rahasia sesi)*
+
+### Langkah 4: Deploy & Live URL
+1. Klik tombol **"Deploy"**.
+2. Vercel akan menjalankan build otomatis dan memberikan domain live (contoh: `https://iaka-hub-360.vercel.app`).
+3. Setiap ada `git push` ke branch `main`, Vercel akan otomatis melakukan auto-deployment (CI/CD).
+
+---
+
+## 7. Panduan Deployment ke Netlify (Vite SPA / Instant UI/UX Demo)
+
+Netlify sangat ideal untuk deployment cepat versi *client-side SPA* yang super ringan, tanpa latency server, dan sangat cocok untuk demo showcase UI/UX kepada stakeholder & user testing.
+
+### Langkah 1: Hubungkan ke Netlify
+1. Buka [app.netlify.com](https://app.netlify.com) dan login.
+2. Klik **"Add new site"** > **"Import an existing project"** > **GitHub**.
+3. Pilih repository `iaka-hub-360`.
+
+### Langkah 2: Konfigurasi Build Settings (Otomatis via `netlify.toml`)
+Netlify akan otomatis membaca file [`netlify.toml`](file:///c:/Antigravity/iaka_hub_360/netlify.toml):
+- **Base directory**: (kosongkan / default root)
+- **Build command**: `npm run vite:build`
+- **Publish directory**: `dist`
+
+### Langkah 3: Deploy & Konfigurasi Custom Domain
+1. Klik **"Deploy iaka-hub-360"**.
+2. Netlify akan membangun asset `dist/` dalam waktu < 30 detik.
+3. Anda akan mendapatkan URL live seperti: `https://iaka-hub-360.netlify.app`.
+
+---
+
+## 8. Checklist Pengujian UI/UX & Kepuasan Pengguna (User Acceptance Testing / UAT)
+
+Untuk memastikan pengalaman pengguna (User Experience) memenuhi standar kepuasan tinggi saat preview di Vercel atau Netlify:
+
+### A. Pengujian Peran & Navigasi (Interactive Role Switcher)
+- [ ] Buka aplikasi di live URL.
+- [ ] Gunakan fitur **Role Switcher** di navbar kanan atas:
+  - **Public Internal (Visitor)**: Pastikan bisa mencari dan memfilter inovasi tanpa login.
+  - **Inovator**: Pastikan modul *2. Submit Proposal* dan *2B. Monitoring Status Timeline* tampil jelas dan interaktif.
+  - **Reviewer / Compliance**: Pastikan modul *5. Compliance & Similarity* menampilkan perbandingan berdampingan & skor similarity dengan lancar.
+  - **Dewan Juri**: Pastikan modul *4. Penilaian* menampilkan rubric penilaian, klasemen Top 10, dan form input skor.
+  - **Admin**: Pastikan modul *3. Repository*, *6. Implementation*, *7. Laporan*, *8. Arsip*, *9. Master Data*, dan *10. Pengaturan (9 Bagian)* dapat diakses tanpa hambatan.
+
+### B. Evaluasi Tampilan Responsif (Mobile, Tablet, Desktop)
+- [ ] **Desktop (1920x1080 & 1440x900)**: Tata letak kartu, grafik, tabel, dan sidebar proporsional dan elegan.
+- [ ] **Tablet (768px - 1024px)**: Menu navigasi adaptif dan tabel tetap terbaca dengan horizontal scroll jika diperlukan.
+- [ ] **Mobile (375px - 425px)**: Hamburger menu / header collapsible berfungsi mulus, form input nyaman diisi di smartphone.
+
+### C. Estetika Visual & Branding PERURI
+- [ ] Palet warna korporat elegan (Navy `#0A2540`, Deep Blue `#0052CC`, Slate Gray, dan Gold Badge).
+- [ ] Tipografi modern dan tajam menggunakan Google Fonts (*Inter* / *Plus Jakarta Sans*).
+- [ ] Micro-interactions halus (hover kartu, tombol animasi transisi, feedback badge status).
+
+### D. Pengumpulan Umpan Balik Pengguna (Feedback Loop)
+- [ ] Bagikan tautan preview Vercel / Netlify kepada calon pengguna / stakeholder.
+- [ ] Gunakan metrik **SUS (System Usability Scale)** atau **CSAT (Customer Satisfaction Score)** untuk menilai kemudahan navigasi, kejelasan informasi repositori, dan kepuasan tampilan.
+- [ ] Catat masukan spesifik pada formulir umpan balik untuk iterasi pengembangan berikutnya.

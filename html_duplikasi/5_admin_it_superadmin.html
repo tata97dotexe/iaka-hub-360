@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAKA HUB 360° — Khusus Admin IT (Super Administrator)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-navy: #0A192F; --brand-blue: #0052CC; --status-success: #10B981;
+      --bg-main: #F4F6FB; --bg-card: #FFFFFF; --border-light: #E2E8F0;
+      --text-primary: #0F172A; --text-secondary: #475569;
+      --radius-sm: 8px; --radius-md: 12px; --radius-full: 9999px;
+      --font-heading: 'Outfit', sans-serif; --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg-main); color: var(--text-primary); }
+    .header { background: #FFF; border-bottom: 1px solid var(--border-light); padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .sidebar { width: 280px; background: var(--brand-navy); color: #FFF; min-height: 100vh; padding: 1rem 0.5rem; }
+    .nav-btn { width: 100%; display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); color: #CBD5E1; text-align: left; margin-bottom: 0.25rem; font-size: 0.8125rem; font-weight: 500; border: none; background: none; cursor: pointer; }
+    .nav-btn:hover { background: rgba(255,255,255,0.06); color: #FFF; }
+    .nav-btn.active { background: var(--status-success); color: #FFF; font-weight: 700; }
+    .content { flex: 1; padding: 2rem; max-width: 1200px; }
+    .card { background: #FFF; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem; }
+    .btn { padding: 0.625rem 1.25rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.875rem; border: none; cursor: pointer; }
+    .btn-primary { background: var(--brand-blue); color: #FFF; }
+    .btn-success { background: var(--status-success); color: #FFF; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  </style>
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+  <header class="header">
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.2rem; color: var(--brand-navy);">IAKA HUB 360°</span>
+      <span style="background: #ECFDF5; color: #065F46; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: var(--radius-full);">SUPERADMIN / IT</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <div style="width: 28px; height: 28px; border-radius: 50%; background: #10B981; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;">FN</div>
+      <div>
+        <div style="font-size: 0.8rem; font-weight: 700;">Fajar Nugraha, S.Kom.</div>
+        <div style="font-size: 0.65rem; color: #10B981; font-weight: 700;">NP: 101007 • Admin IT (Full Access)</div>
+      </div>
+    </div>
+  </header>
+
+  <div style="display: flex; flex: 1;">
+    <aside class="sidebar">
+      <div style="padding: 0.5rem 1rem 1rem; font-size: 0.75rem; color: #94A3B8; font-weight: 700;">HAK AKSES SUPERADMIN (13 MODUL)</div>
+      <button class="nav-btn active" onclick="showTab('tab-master', this)">📂 Master Data & SAP Sync</button>
+      <button class="nav-btn" onclick="showTab('tab-settings', this)">⚙️ Pengaturan Sistem (9 Bagian)</button>
+      <button class="nav-btn" onclick="showTab('tab-repo', this)">🗄️ Repositori IAKA</button>
+      <button class="nav-btn" onclick="showTab('tab-comp', this)">🛡️ Compliance & Similarity</button>
+      <button class="nav-btn" onclick="showTab('tab-impl', this)">⚙️ Implementasi & Replikasi</button>
+      <button class="nav-btn" onclick="showTab('tab-reports', this)">📊 Laporan & Analisa ROI</button>
+      <button class="nav-btn" onclick="showTab('tab-archive', this)">📦 Arsip Dokumen</button>
+      <button class="nav-btn" onclick="showTab('tab-dashboard', this)">🏠 Dashboard IAKA</button>
+    </aside>
+
+    <main class="content">
+      <div id="tab-master" class="tab-pane">
+        <div class="card">
+          <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.25rem;">📂 Master Data, SAP HR Sync & Enkripsi Backup</h2>
+          <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Konfigurasi referensi sistem dan integrasi data enterprise</p>
+
+          <div class="grid-3" style="margin-bottom: 1.5rem;">
+            <div style="background: #F8FAFC; border: 1px solid var(--border-light); padding: 1.25rem; border-radius: var(--radius-sm); text-align: center;">
+              <div style="font-size: 2rem;">📁</div>
+              <h3 style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0;">Master Referensi</h3>
+              <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Tema (9), Unit (18), Kategori (5)</p>
+              <button class="btn btn-primary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">Kelola Entitas</button>
+            </div>
+            <div style="background: #F8FAFC; border: 1px solid var(--border-light); padding: 1.25rem; border-radius: var(--radius-sm); text-align: center;">
+              <div style="font-size: 2rem;">🔄</div>
+              <h3 style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0;">SAP HR Sync</h3>
+              <p style="font-size: 0.75rem; color: var(--status-success); font-weight: 700; margin-bottom: 0.75rem;">Status: Terhubung Aktif</p>
+              <button class="btn btn-success" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="alert('Sinkronisasi SAP HR dimulai!')">Sync Sekarang</button>
+            </div>
+            <div style="background: #F8FAFC; border: 1px solid var(--border-light); padding: 1.25rem; border-radius: var(--radius-sm); text-align: center;">
+              <div style="font-size: 2rem;">💾</div>
+              <h3 style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0;">Backup AES-256</h3>
+              <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Snapshot Harian Otomatis</p>
+              <button class="btn btn-primary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="alert('Snapshot database dibuat!')">Buat Backup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-settings" class="tab-pane" style="display: none;">
+        <div class="card">
+          <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1rem;">⚙️ Konfigurasi 9 Bagian Sistem & Log Audit</h2>
+          <p style="font-size: 0.875rem; color: var(--text-secondary);">Parameter threshold AI similarity (20%), proteksi download, email gateway, dan audit trail.</p>
+        </div>
+      </div>
+      <div id="tab-repo" class="tab-pane" style="display: none;"><div class="card"><h2 style="font-size: 1.35rem; font-weight: 800;">🗄️ Repositori IAKA</h2></div></div>
+      <div id="tab-comp" class="tab-pane" style="display: none;"><div class="card"><h2 style="font-size: 1.35rem; font-weight: 800;">🛡️ Compliance & Similarity</h2></div></div>
+      <div id="tab-impl" class="tab-pane" style="display: none;"><div class="card"><h2 style="font-size: 1.35rem; font-weight: 800;">⚙️ Implementasi & Replikasi</h2></div></div>
+      <div id="tab-reports" class="tab-pane" style="display: none;"><div class="card"><h2 style="font-size: 1.35rem; font-weight: 800;">📊 Laporan Finansial</h2></div></div>
+      <div id="tab-archive" class="tab-pane" style="display: none;"><div class="card"><h2 style="font-size: 1.35rem; font-weight: 800;">📦 Arsip Dokumen</h2></div></div>
+      <div id="tab-dashboard" class="tab-pane" style="display: none;"><div class="card"><h2 style="font-size: 1.35rem; font-weight: 800;">🏠 Dashboard Utama</h2></div></div>
+    </main>
+  </div>
+
+  <script>
+    function showTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

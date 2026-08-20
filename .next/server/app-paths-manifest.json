@@ -1,0 +1,9 @@
+{
+  "/page": "app/page.js",
+  "/api/implementation/route": "app/api/implementation/route.js",
+  "/api/proposals/route": "app/api/proposals/route.js",
+  "/api/evaluations/route": "app/api/evaluations/route.js",
+  "/api/compliance/similarity/route": "app/api/compliance/similarity/route.js",
+  "/api/master-data/route": "app/api/master-data/route.js",
+  "/api/settings/route": "app/api/settings/route.js"
+}

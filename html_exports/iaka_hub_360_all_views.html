@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAKA HUB 360° — Repositori Inovasi & Kaizen PERURI</title>
+  <meta name="description" content="Duplikasi Lengkap Desain UI/UX Seluruh Halaman IAKA HUB 360° PERURI Sesuai Spesifikasi PRD & Pemisahan Hak Akses Role-Based Access Control" />
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       IAKA HUB 360° — Design System & Compressed CSS
+       Security-Grade Modernism (PERURI Corporate Theme)
+       ========================================================================== */
+    :root {
+      --brand-navy: #0A192F;
+      --brand-navy-light: #112240;
+      --brand-navy-dark: #020C1B;
+      --brand-blue: #0052CC;
+      --brand-blue-hover: #0747A6;
+      --brand-blue-light: #DEEBFF;
+      --brand-violet: #6C5CE7;
+      --brand-violet-light: #EFEFFD;
+      --brand-magenta: #E84393;
+      --brand-magenta-light: #FDE8F3;
+
+      --bg-main: #F4F6FB;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --border-light: #E2E8F0;
+      --border-medium: #CBD5E1;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+
+      --status-success: #10B981;
+      --status-success-bg: #ECFDF5;
+      --status-success-border: #A7F3D0;
+      --status-success-text: #065F46;
+
+      --status-warning: #F59E0B;
+      --status-warning-bg: #FFFBEB;
+      --status-warning-border: #FDE68A;
+      --status-warning-text: #92400E;
+
+      --status-danger: #EF4444;
+      --status-danger-bg: #FEF2F2;
+      --status-danger-border: #FECACA;
+      --status-danger-text: #991B1B;
+
+      --status-info: #3B82F6;
+      --status-info-bg: #EFF6FF;
+      --status-info-border: #BFDBFE;
+      --status-info-text: #1E40AF;
+
+      --status-purple: #8B5CF6;
+      --status-purple-bg: #F5F3FF;
+      --status-purple-border: #DDD6FE;
+      --status-purple-text: #5B21B6;
+
+      --gold: #F59E0B;
+      --gold-bg: #FEF3C7;
+      --silver: #94A3B8;
+      --silver-bg: #F1F5F9;
+      --bronze: #D97706;
+      --bronze-bg: #FEF3C7;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --font-heading: 'Outfit', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-code: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    a { color: var(--brand-blue); text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    /* Layout Containers */
+    .app-root { display: flex; min-height: 100vh; position: relative; width: 100%; }
+
+    /* Sticky Top Header */
+    .header-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 2px 8px rgba(10, 25, 47, 0.04);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .brand-group { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; }
+    .brand-logo-badge {
+      width: 34px; height: 34px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
+      color: #FFF; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading); font-weight: 900; font-size: 1.25rem;
+    }
+    .brand-title {
+      font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0A192F 0%, #0052CC 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .peruri-pill {
+      font-size: 0.625rem; font-weight: 700; padding: 0.15rem 0.45rem;
+      background: var(--brand-violet-light); color: var(--brand-violet);
+      border-radius: var(--radius-full); border: 1px solid rgba(108, 92, 231, 0.2);
+    }
+
+    /* Sliding Sidebar */
+    .sidebar-drawer {
+      width: 280px; min-width: 280px; background: var(--brand-navy); color: #FFF;
+      display: flex; flex-direction: column; flex-shrink: 0; min-height: 100vh;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 990;
+    }
+    .sidebar-drawer.collapsed {
+      width: 0 !important; min-width: 0 !important; overflow: hidden;
+      opacity: 0; pointer-events: none; border: none;
+    }
+    .sidebar-header {
+      padding: 1.15rem 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-list { flex: 1; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; overflow-y: auto; }
+    .nav-btn {
+      display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm); color: #CBD5E1; text-align: left; width: 100%;
+      transition: all 0.15s ease; position: relative; font-size: 0.85rem; font-weight: 500;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.06); color: #FFF; }
+    .nav-btn.active {
+      background: rgba(0, 82, 204, 0.85); color: #FFF; font-weight: 700;
+      border-left: 3px solid #38BDF8;
+    }
+    .nav-btn .icon { font-size: 1.1rem; width: 22px; text-align: center; }
+    .nav-btn .sublabel { font-size: 0.7rem; color: #64748B; display: block; font-weight: 400; }
+    .nav-btn.active .sublabel { color: #BAE6FD; }
+
+    /* Main Viewport & Pages */
+    .main-viewport { flex: 1; display: flex; flex-direction: column; min-width: 0; width: 100%; }
+    .page-container {
+      flex: 1; max-width: 1440px; width: 100%; margin: 0 auto;
+      padding: 2rem 1.5rem 4rem; box-sizing: border-box; display: none;
+    }
+    .page-container.active-view { display: block; animation: fadeIn 0.25s ease-out; }
+
+    /* UI Components */
+    .card {
+      background: var(--bg-card); border-radius: var(--radius-md);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      padding: 1.5rem; transition: all 0.2s ease;
+    }
+    .card:hover { border-color: #CBD5E1; }
+    .card-lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.625rem 1.25rem; font-weight: 600; font-size: 0.875rem;
+      border-radius: var(--radius-sm); transition: all 0.15s ease; white-space: nowrap;
+    }
+    .btn-primary { background: linear-gradient(135deg, #0052CC 0%, #0040A8 100%); color: #FFF; box-shadow: 0 2px 4px rgba(0, 82, 204, 0.25); }
+    .btn-primary:hover { background: linear-gradient(135deg, #0747A6 0%, #003388 100%); transform: translateY(-1px); }
+    .btn-secondary { background: #F8FAFC; color: var(--text-primary); border: 1px solid var(--border-medium); }
+    .btn-secondary:hover { background: #F1F5F9; }
+    .btn-violet { background: linear-gradient(135deg, var(--brand-violet) 0%, #5641E5 100%); color: #FFF; }
+    .btn-outline { border: 1px solid var(--border-medium); background: transparent; color: var(--text-secondary); }
+    .btn-outline:hover { border-color: var(--brand-blue); color: var(--brand-blue); background: var(--bg-surface); }
+    .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.8125rem; }
+    .btn-lg { padding: 0.875rem 1.75rem; font-size: 1rem; border-radius: var(--radius-md); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; text-transform: capitalize;
+    }
+    .badge-success { background: var(--status-success-bg); color: var(--status-success-text); border: 1px solid var(--status-success-border); }
+    .badge-warning { background: var(--status-warning-bg); color: var(--status-warning-text); border: 1px solid var(--status-warning-border); }
+    .badge-danger { background: var(--status-danger-bg); color: var(--status-danger-text); border: 1px solid var(--status-danger-border); }
+    .badge-info { background: var(--status-info-bg); color: var(--status-info-text); border: 1px solid var(--status-info-border); }
+    .badge-purple { background: var(--status-purple-bg); color: var(--status-purple-text); border: 1px solid var(--status-purple-border); }
+    .badge-neutral { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
+
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.45rem; }
+    .form-label .req { color: var(--status-danger); }
+    .form-control {
+      width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary);
+      font-size: 0.875rem; outline: none; transition: all 0.15s ease;
+    }
+    .form-control:focus { border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.15); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+    .stat-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0A192F 0%, #003388 60%, #0052CC 100%);
+      border-radius: var(--radius-lg); padding: 2.5rem 2rem; color: #FFF;
+      position: relative; overflow: hidden; margin-bottom: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full); background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3); color: #38BDF8; font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .hero-title { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; color: #FFF; margin-bottom: 0.5rem; }
+    .hero-desc { font-size: 0.95rem; color: #BAE6FD; max-width: 650px; line-height: 1.6; }
+
+    /* Quick View Switcher Bar */
+    .view-switcher-bar {
+      position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 2000;
+      background: #0A192F; color: #FFF; border-radius: var(--radius-full);
+      padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.75rem;
+      box-shadow: var(--shadow-xl); border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+    }
+    .view-switcher-bar select {
+      background: #112240; color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); font-weight: 700;
+      font-size: 0.8125rem; cursor: pointer; outline: none;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(10, 25, 47, 0.7);
+      backdrop-filter: blur(4px); display: none; align-items: center;
+      justify-content: center; z-index: 3000; padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease-out; }
+    .modal-card {
+      background: #FFF; border-radius: var(--radius-lg); width: 100%;
+      max-width: 680px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-xl);
+    }
+    .modal-header {
+      padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-light);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* Role Info Banner in Sidebar */
+    .role-info-card {
+      background: rgba(255, 255, 255, 0.05); border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem; margin: 0.75rem 0.75rem 0.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Sticky Anchor Nav for Settings */
+    .settings-nav-sticky {
+      position: sticky; top: 75px; background: #FFF; padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-light); z-index: 100;
+      display: flex; gap: 0.5rem; overflow-x: auto; margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-4, .grid-5, .grid-6 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .sidebar-drawer { position: fixed; inset: 0 auto 0 0; z-index: 1500; }
+    }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4, .grid-5, .grid-6 { grid-template-columns: 1fr; }
+      .page-container { padding: 1rem 0.75rem 5rem; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Quick View Switcher (Filtered by Active Role) -->
+  <div class="view-switcher-bar">
+    <span style="font-size: 0.75rem; font-weight: 700; color: #94A3B8; text-transform: uppercase;">Akses Halaman:</span>
+    <select id="quickViewSelect" onchange="switchView(this.value)">
+      <!-- Options dynamically populated based on active user role -->
+    </select>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="header-navbar">
+    <div style="display: flex; align-items: center; gap: 0.85rem;">
+      <button onclick="toggleSidebar()" style="padding: 0.4rem 0.6rem; border-radius: var(--radius-sm); background: #EFF6FF; color: var(--brand-blue); border: 1px solid var(--border-medium);" title="Buka/Tutup Menu">
+        ☰
+      </button>
+      <div class="brand-group" onclick="switchView('view-dashboard')">
+        <div class="brand-logo-badge">P</div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.4rem;">
+            <span class="brand-title">IAKA HUB 360°</span>
+            <span class="peruri-pill">PERURI</span>
+          </div>
+          <div style="font-size: 0.6875rem; color: var(--text-secondary); font-weight: 500;">Repositori Inovasi & Kaizen</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Status & Role Switcher Controller -->
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <div id="userProfileChip" style="display: flex; align-items: center; gap: 0.5rem; background: #F8FAFC; padding: 0.35rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+        <div id="userAvatar" style="width: 28px; height: 28px; border-radius: 50%; background: #0052CC; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;">AP</div>
+        <div>
+          <div id="userName" style="font-size: 0.78125rem; font-weight: 700; color: var(--text-primary);">Andi Pratama, S.T.</div>
+          <div id="userRoleBadge" style="font-size: 0.65rem; color: var(--brand-blue); font-weight: 700;">NP: 108422 • Inovator (Ketua Tim)</div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="switchView('view-login')">Ganti Peran / Login</button>
+    </div>
+  </header>
+
+  <div class="app-root">
+    <!-- Sliding Sidebar Navigation (Filtered Strictly by RBAC) -->
+    <aside class="sidebar-drawer" id="mainSidebar">
+      <div class="sidebar-header">
+        <div>
+          <div style="font-size: 0.75rem; font-weight: 800; color: #94A3B8; text-transform: uppercase;">Menu Navigasi</div>
+          <div id="sidebarRoleStatus" style="font-size: 0.78125rem; color: #38BDF8; font-weight: 700;">● INOVATOR</div>
+        </div>
+        <button onclick="toggleSidebar()" style="color: #94A3B8; font-size: 1rem;">✕</button>
+      </div>
+
+      <!-- Current Role Scope Description -->
+      <div class="role-info-card">
+        <div style="font-size: 0.7rem; color: #94A3B8;">Hak Akses Menu Terfilter:</div>
+        <div id="roleScopeDesc" style="font-size: 0.75rem; color: #E2E8F0; font-weight: 600; margin-top: 2px;">
+          Pengajuan Proposal & Monitoring Status
+        </div>
+      </div>
+
+      <nav class="nav-list" id="sidebarNavList">
+        <!-- Sidebar menu buttons injected dynamically based on current user role -->
+      </nav>
+
+      <div style="padding: 0.75rem 1rem; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.7rem; color: #64748B;">
+        PERURI Innovation Repository 2026
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="main-viewport">
+
+      <!-- ACCESS DENIED / 403 SCREEN (When user accesses unpermitted view) -->
+      <div id="view-access-denied" class="page-container">
+        <div class="card" style="text-align: center; max-width: 580px; margin: 3rem auto; padding: 3rem 2rem;">
+          <div style="font-size: 3.5rem; margin-bottom: 1rem;">🔒</div>
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--status-danger); margin-bottom: 0.5rem;">Akses Dibatasi (RBAC Protected)</h2>
+          <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
+            Peran Anda saat ini (<strong id="deniedRoleName">Inovator</strong>) tidak memiliki izin untuk mengakses halaman ini. Halaman ini hanya diperuntukkan bagi kategori pengguna yang berwenang.
+          </p>
+          <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: var(--radius-sm); padding: 0.75rem; margin-bottom: 1.5rem; font-size: 0.78125rem; color: #991B1B;">
+            🛡️ Hak akses diproteksi sesuai SOP Keamanan Informasi & Kebijakan PERURI.
+          </div>
+          <div style="display: flex; justify-content: center; gap: 0.75rem;">
+            <button class="btn btn-primary" onclick="switchView('view-dashboard')">Kembali ke Dashboard</button>
+            <button class="btn btn-outline" onclick="switchView('view-login')">Ganti Akun Lain</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           1. VIEW: DASHBOARD UTAMA & KATALOG — PRD SEC 7 (PUBLIC ACCESS)
+           ==================================================================== -->
+      <div id="view-dashboard" class="page-container active-view">
+        <div class="hero-banner">
+          <div class="hero-badge">✨ Public Internal Access — Tanpa Login</div>
+          <h1 class="hero-title">IAKA HUB 360°</h1>
+          <p style="font-size: 1.15rem; font-weight: 600; color: #E0F2FE; margin-bottom: 0.4rem;">Repositori Inovasi & Kaizen PERURI</p>
+          <p class="hero-desc">Platform Terpusat Repositori dan Manajemen Inovasi & Kaizen PERURI. Temukan, pelajari, dan replikasi 1.200+ karya inovasi dari seluruh divisi operasional.</p>
+        </div>
+
+        <!-- 6 KPI Statistics Sesuai PRD Sec 7 -->
+        <div class="stat-kpi-grid" style="margin-bottom: 2rem;">
+          <div class="card card-lift">
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Proposal Public</span>
+            <div style="font-size: 1.85rem; font-weight: 800; font-family: var(--font-heading); color: var(--text-primary); margin: 0.25rem 0;">1,248</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Proposal terdaftar sejak 2014</div>
+          </div>
+          <div class="card card-lift">
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Tahun Pelaksanaan</span>
+            <div style="font-size: 1.85rem; font-weight: 800; font-family: var(--font-heading); color: var(--brand-violet); margin: 0.25rem 0;">12 Tahun</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">2014 s/d 2026 konsisten</div>
+          </div>
+          <div class="card card-lift">
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Kategori & Tema</span>
+            <div style="font-size: 1.85rem; font-weight: 800; font-family: var(--font-heading); color: var(--brand-blue); margin: 0.25rem 0;">9 Tema</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">5 Kategori lomba</div>
+          </div>
+          <div class="card card-lift">
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Karya Pemenang</span>
+            <div style="font-size: 1.85rem; font-weight: 800; font-family: var(--font-heading); color: var(--gold); margin: 0.25rem 0;">186</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Juara 1, 2, 3 & Harapan</div>
+          </div>
+          <div class="card card-lift">
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Replikasi Pabrik</span>
+            <div style="font-size: 1.85rem; font-weight: 800; font-family: var(--font-heading); color: var(--status-success); margin: 0.25rem 0;">412</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Unit kerja mengadopsi</div>
+          </div>
+          <div class="card card-lift">
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Cost Saving</span>
+            <div style="font-size: 1.85rem; font-weight: 800; font-family: var(--font-heading); color: var(--brand-magenta); margin: 0.25rem 0;">Rp 18.5 M</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Akumulasi efisiensi biaya</div>
+          </div>
+        </div>
+
+        <!-- Section: Unduh & Replikasi Inovasi Unggulan (PRD Sec 7) -->
+        <div style="margin-bottom: 2.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div>
+              <h2 style="font-size: 1.35rem; font-weight: 800;">🌟 Unduh & Replikasi Inovasi Unggulan</h2>
+              <p style="font-size: 0.8125rem; color: var(--text-secondary);">Proposal pemenang yang telah disetujui untuk dipelajari dan direplikasi oleh unit lain</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="switchView('view-submit')">+ Ajukan Proposal Baru</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="card" style="border: 2px solid var(--gold); background: var(--gold-bg);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-size: 1.5rem;">🥇</span>
+                <span class="badge" style="background: var(--gold); color: #FFF;">Juara 1 — Emas</span>
+              </div>
+              <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;">Optimasi Parameter Reaksi pada Proses Produksi Kertas Security</h3>
+              <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Tim Kertas Prima • Divisi Produksi Kertas</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(245,158,11,0.25); padding-top: 0.75rem;">
+                <button class="btn btn-outline btn-sm" onclick="openPublicMetadata('IAKA-2024-045')">Lihat Metadata</button>
+                <button class="btn btn-primary btn-sm" onclick="alert('Mengunduh: Makalah_Optimasi_Parameter_Kertas_Security.pdf (Public Approved)');">📥 Unduh PDF</button>
+              </div>
+            </div>
+
+            <div class="card" style="border: 2px solid var(--silver); background: var(--silver-bg);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-size: 1.5rem;">🥈</span>
+                <span class="badge" style="background: var(--silver); color: #FFF;">Juara 2 — Perak</span>
+              </div>
+              <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;">Sistem Tracking Logistik Berbasis IoT untuk Distribusi Produk Security</h3>
+              <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Tim Smart Logistics • Divisi Logistik</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(148,163,184,0.25); padding-top: 0.75rem;">
+                <button class="btn btn-outline btn-sm" onclick="openPublicMetadata('IAKA-2024-022')">Lihat Metadata</button>
+                <button class="btn btn-primary btn-sm" onclick="alert('Mengunduh: Slide_Deck_Tracking_Logistik_IoT.pptx (Public Approved)');">📥 Unduh PPTX</button>
+              </div>
+            </div>
+
+            <div class="card" style="border: 2px solid var(--bronze); background: var(--bronze-bg);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-size: 1.5rem;">🥉</span>
+                <span class="badge" style="background: var(--bronze); color: #FFF;">Juara 3 — Perunggu</span>
+              </div>
+              <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;">Penghematan Energi Listrik pada Sistem HVAC Gedung PERURI</h3>
+              <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Tim Efisiensi Energi • Divisi Fasilitas</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(217,119,6,0.25); padding-top: 0.75rem;">
+                <button class="btn btn-outline btn-sm" onclick="openPublicMetadata('IAKA-2023-018')">Lihat Metadata</button>
+                <button class="btn btn-primary btn-sm" onclick="alert('Mengunduh: Slide_HVAC_Optimization.pptx (Public Approved)');">📥 Unduh PPTX</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proposal Catalog -->
+        <div style="margin-bottom: 2rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 800;">📚 Katalog Inovasi Terbuka</h2>
+            <input type="text" class="form-control" style="max-width: 320px;" placeholder="🔍 Cari judul inovasi..." />
+          </div>
+          <div class="grid-2">
+            <div class="card card-lift">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span class="badge badge-info">Digitalisasi & Otomasi</span>
+                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">2025</span>
+              </div>
+              <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem;">AI-Powered Defect Detection pada Lini Cetak Intaglio</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Penerapan computer vision untuk deteksi cacat cetak intaglio secara real-time dengan akurasi 99.7%.</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 0.75rem;">
+                <span class="badge badge-warning">Review</span>
+                <span style="font-size: 0.78125rem; font-weight: 700; color: var(--status-success);">Cost Benefit: Rp 3.2 M/th</span>
+              </div>
+            </div>
+            <div class="card card-lift">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span class="badge badge-success">Produksi</span>
+                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">2024</span>
+              </div>
+              <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem;">Optimasi Parameter Reaksi pada Proses Produksi Kertas Security</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Meningkatkan yield produksi kertas sekuriti hingga 98.4% dan mereduksi limbah scrap 15 ton/tahun.</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 0.75rem;">
+                <span class="badge badge-success">Pemenang Juara 1</span>
+                <span style="font-size: 0.78125rem; font-weight: 700; color: var(--status-success);">Cost Benefit: Rp 1.45 M/th</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion (PRD Sec 7) -->
+        <div class="card">
+          <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem;">❓ Pertanyaan Umum (FAQ)</h2>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="background: #F8FAFC; padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+              <div style="font-weight: 700; font-size: 0.9rem;">Bagaimana cara mereplikasi inovasi yang ada di IAKA Hub?</div>
+              <div style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                Unduh naskah proposal yang bertanda 'Public Approved', lalu diskusikan dengan kepala unit kerja Anda untuk mengajukan form adopsi replikasi ke Admin PSP.
+              </div>
+            </div>
+            <div style="background: #F8FAFC; padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+              <div style="font-weight: 700; font-size: 0.9rem;">Apakah seluruh karyawan dapat membaca naskah inovasi?</div>
+              <div style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                Seluruh karyawan internal PERURI dapat membaca metadata dan mengunduh berkas yang telah disetujui publik tanpa perlu login.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           2. VIEW: PORTAL MASUK SSO (LOGIN & 5 ROLE SELECTOR)
+           ==================================================================== -->
+      <div id="view-login" class="page-container">
+        <div class="grid-2" style="background: #FFF; border-radius: var(--radius-lg); border: 1px solid var(--border-light); overflow: hidden; box-shadow: var(--shadow-xl);">
+          <!-- Left Brand & Role Selection -->
+          <div style="background: var(--brand-navy); padding: 2.5rem 2rem; color: #FFF; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="badge" style="background: rgba(56,189,248,0.2); color: #38BDF8; margin-bottom: 0.75rem;">🔐 SINGLE SIGN-ON PERURI</span>
+              <h2 style="font-size: 1.6rem; font-weight: 800; color: #FFF; margin-bottom: 0.35rem;">Pilih Kategori Akun Pengguna</h2>
+              <p style="font-size: 0.8125rem; color: #94A3B8; margin-bottom: 1.5rem;">Klik salah satu dari 5 kategori peran di bawah untuk menguji pemisahan hak akses secara instan:</p>
+
+              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <button class="nav-btn" style="border: 1px solid rgba(56,189,248,0.3);" onclick="selectAndLogin('innovator')">
+                  <span class="icon">👤</span>
+                  <div>Andi Pratama, S.T.<span class="sublabel">NP: 108422 • 1. Inovator (Ketua Tim)</span></div>
+                </button>
+                <button class="nav-btn" style="border: 1px solid rgba(108,92,231,0.3);" onclick="selectAndLogin('jury')">
+                  <span class="icon">⚖️</span>
+                  <div>Dr. Ir. Hendro Wicaksono<span class="sublabel">NP: 104519 • 2. Dewan Juri IAKA</span></div>
+                </button>
+                <button class="nav-btn" style="border: 1px solid rgba(59,130,246,0.3);" onclick="selectAndLogin('reviewer')">
+                  <span class="icon">🛡️</span>
+                  <div>Dr. Pratomo, S.Kom.<span class="sublabel">NP: 106830 • 3. Reviewer Compliance</span></div>
+                </button>
+                <button class="nav-btn" style="border: 1px solid rgba(232,67,147,0.3);" onclick="selectAndLogin('admin_psp')">
+                  <span class="icon">⚙️</span>
+                  <div>Bambang Hariyanto, S.E.<span class="sublabel">NP: 102144 • 4. Admin PSP</span></div>
+                </button>
+                <button class="nav-btn" style="border: 1px solid rgba(16,185,129,0.3);" onclick="selectAndLogin('admin_it')">
+                  <span class="icon">🌟</span>
+                  <div>Fajar Nugraha, S.Kom.<span class="sublabel">NP: 101007 • 5. Admin IT (Super Administrator)</span></div>
+                </button>
+                <button class="nav-btn" style="border: 1px solid rgba(148,163,184,0.3);" onclick="selectAndLogin('public')">
+                  <span class="icon">🌐</span>
+                  <div>Tamu Publik Internal<span class="sublabel">Guest • Non-Login (Read Only)</span></div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Login Form -->
+          <div style="padding: 2.5rem 2rem;">
+            <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.25rem;">Autentikasi SSO Enterprise</h3>
+            <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Masuk menggunakan Nomor Pokok Karyawan (NPK) PERURI</p>
+
+            <div class="form-group">
+              <label class="form-label">Nomor Pokok Karyawan (NPK)</label>
+              <input type="text" class="form-control" id="inputNpk" value="108422" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kata Sandi Akun</label>
+              <input type="password" class="form-control" value="••••••••••••" />
+            </div>
+            <button class="btn btn-primary btn-lg" style="width: 100%; margin-top: 0.5rem;" onclick="selectAndLogin('innovator')">Masuk ke Portal IAKA</button>
+            <div style="margin-top: 1rem; text-align: center;">
+              <a href="javascript:void(0)" onclick="switchView('view-register')" style="font-size: 0.8125rem; font-weight: 600;">Belum punya tim? Registrasi Tim Inovator Baru →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           3. VIEW: REGISTRASI INOVATOR
+           ==================================================================== -->
+      <div id="view-register" class="page-container">
+        <div class="card" style="max-width: 680px; margin: 0 auto;">
+          <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem;">Pendaftaran Akun Tim Inovator</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Daftarkan susunan tim inovasi dan unit kerja Anda untuk kompetisi IAKA 2026</p>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">NPK Ketua Tim <span class="req">*</span></label>
+              <input type="text" class="form-control" placeholder="108422" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap & Gelar <span class="req">*</span></label>
+              <input type="text" class="form-control" placeholder="Andi Pratama, S.T." />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Unit Kerja <span class="req">*</span></label>
+              <select class="form-control">
+                <option>Divisi Produksi Uang RI</option>
+                <option>Divisi Percetakan Dokumen</option>
+                <option>Divisi Logistik</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nama Tim Inovasi <span class="req">*</span></label>
+              <input type="text" class="form-control" placeholder="Tim Visionary Peruri" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Anggota Tim (Pisahkan dengan koma)</label>
+            <input type="text" class="form-control" placeholder="Budi Santoso (108501), Siti Rahma (108502)" />
+          </div>
+          <button class="btn btn-primary btn-lg" style="width: 100%;" onclick="alert('Pendaftaran berhasil! Akun inovator aktif.'); selectAndLogin('innovator');">Daftarkan Tim Inovator</button>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           4. VIEW: SUBMIT PROPOSAL — PRD SEC 8 (USER / INOVATOR)
+           Terdiri dari 2.1 Proposal Baru + 2.2 Riwayat Submission
+           ==================================================================== -->
+      <div id="view-submit" class="page-container">
+        <div class="card" style="margin-bottom: 2rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <div>
+              <h2 style="font-size: 1.5rem; font-weight: 800;">2.1 Proposal Baru</h2>
+              <p style="font-size: 0.875rem; color: var(--text-secondary);">Formulir resmi pengajuan proposal inovasi IAKA periode aktif</p>
+            </div>
+            <span class="badge badge-info">Periode Aktif: IAKA 2026</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Judul Proposal <span class="req">*</span></label>
+            <input type="text" class="form-control" value="Optimasi Sistem Pendingin Ruang Mesin Cetak Uang" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Tahun / Periode Lomba <span class="req">*</span></label>
+              <select class="form-control"><option>IAKA Periode 2026 (Aktif s/d 30 April 2026)</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tema / Kategori <span class="req">*</span></label>
+              <select class="form-control">
+                <option>Continuous Improvement (CI)</option>
+                <option>Breakthrough Innovation</option>
+                <option>Kaizen 5S</option>
+                <option>Karya Tulis Ilmiah (KTI)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Unit Kerja Pengusul <span class="req">*</span></label>
+              <input type="text" class="form-control" value="Divisi Produksi Uang RI" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Peserta / Susunan Tim <span class="req">*</span></label>
+              <input type="text" class="form-control" value="Andi Pratama (Ketua), Budi Santoso (Anggota 1), Siti Rahma (Anggota 2)" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ringkasan Inovasi <span class="req">*</span></label>
+            <textarea class="form-control" rows="3">Inovasi pengendalian temperatur adaptif pada ruang cetak intaglio untuk menjaga kestabilan viskositas tinta dan menekan tingkat cacat kertas.</textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ringkasan Cost-Benefit</label>
+            <textarea class="form-control" rows="2">Estimasi Investasi: Rp 85 Juta | Estimasi Penghematan Bahan & Energi: Rp 950 Juta/tahun | ROI: 11.1x</textarea>
+          </div>
+
+          <!-- Document Upload Section (PRD Sec 8.1) -->
+          <div style="background: #F8FAFC; border: 1px dashed var(--border-medium); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+            <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem;">📎 Unggah Berkas Dokumen (Maks. 20 MB per file, PDF / PPTX)</div>
+            <div class="grid-3">
+              <div>
+                <label class="form-label">Upload Slide Deck (PPTX)</label>
+                <input type="file" class="form-control" />
+                <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">Default Maks. 20 MB</div>
+              </div>
+              <div>
+                <label class="form-label">Upload Makalah (PDF)</label>
+                <input type="file" class="form-control" />
+                <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">Default Maks. 20 MB</div>
+              </div>
+              <div>
+                <label class="form-label">Upload Proposal Lengkap (PDF)</label>
+                <input type="file" class="form-control" />
+                <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">Default Maks. 20 MB</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.5rem; font-size: 0.8125rem;">
+            <label><input type="checkbox" checked /> <strong>Pernyataan Keaslian:</strong> Saya menyatakan bahwa proposal ini orisinal karya tim kami dan data yang disampaikan adalah benar serta lengkap.</label>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+            <button class="btn btn-secondary" onclick="alert('Draft berhasil disimpan!')">💾 Simpan Draft</button>
+            <button class="btn btn-primary" onclick="alert('Proposal berhasil disubmit! Nomor Registrasi: IAKA-2026-089'); switchView('view-monitoring');">🚀 Submit Proposal</button>
+          </div>
+        </div>
+
+        <!-- 2.2 Riwayat Submission (PRD Sec 8.2) -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 style="font-size: 1.35rem; font-weight: 800;">2.2 Riwayat Submission Anda</h2>
+            <button class="btn btn-outline btn-sm" onclick="switchView('view-monitoring')">📈 Buka Monitoring Status Terpisah →</button>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left;">
+            <thead>
+              <tr style="background: #F8FAFC; border-bottom: 2px solid var(--border-light);">
+                <th style="padding: 0.75rem;">NO. PROPOSAL</th>
+                <th style="padding: 0.75rem;">JUDUL KARYA</th>
+                <th style="padding: 0.75rem;">PERIODE</th>
+                <th style="padding: 0.75rem;">TANGGAL SUBMIT</th>
+                <th style="padding: 0.75rem;">STATUS</th>
+                <th style="padding: 0.75rem;">KELENGKAPAN</th>
+                <th style="padding: 0.75rem;">AKSI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border-light);">
+                <td style="padding: 0.75rem; font-family: var(--font-code); font-weight: 700;">IAKA-2025-003</td>
+                <td style="padding: 0.75rem; font-weight: 600;">AI-Powered Defect Detection pada Lini Cetak Intaglio</td>
+                <td style="padding: 0.75rem;">IAKA 2025</td>
+                <td style="padding: 0.75rem;">10 Feb 2025</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-warning">Screening</span></td>
+                <td style="padding: 0.75rem; font-weight: 700; color: var(--status-success);">85%</td>
+                <td style="padding: 0.75rem;"><button class="btn btn-outline btn-sm" onclick="switchView('view-monitoring')">Detail & Status</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           5. VIEW: MONITORING STATUS SUBMISSION — PRD SEC 9 (SUBMODUL USER)
+           ==================================================================== -->
+      <div id="view-monitoring" class="page-container">
+        <div class="card" style="margin-bottom: 2rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <div>
+              <span class="badge badge-warning">Tahap: Screening / Compliance</span>
+              <h2 style="font-size: 1.5rem; font-weight: 800; margin-top: 0.25rem;">AI-Powered Defect Detection pada Lini Cetak Intaglio</h2>
+              <p style="font-size: 0.8125rem; color: var(--text-muted);">Kode: <strong>IAKA-2025-003</strong> • Terakhir Diperbarui: 12 Mar 2025</p>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 1.75rem; font-weight: 800; color: var(--status-success);">85%</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Kelengkapan Berkas</div>
+            </div>
+          </div>
+
+          <!-- Timeline 6 Tahap Sesuai PRD Sec 9 -->
+          <div style="background: #F8FAFC; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); margin-bottom: 1.5rem;">
+            <div style="font-weight: 700; font-size: 0.875rem; margin-bottom: 1rem; color: var(--text-secondary);">TIMELINE STATUS PROPOSAL:</div>
+            <div class="grid-6" style="text-align: center;">
+              <div><div style="font-size: 1.25rem;">✅</div><div style="font-size: 0.8rem; font-weight: 700;">1. Draft</div><div style="font-size: 0.7rem; color: var(--text-muted);">15 Jan 2025</div></div>
+              <div><div style="font-size: 1.25rem;">✅</div><div style="font-size: 0.8rem; font-weight: 700;">2. Submitted</div><div style="font-size: 0.7rem; color: var(--text-muted);">10 Feb 2025</div></div>
+              <div><div style="font-size: 1.25rem;">⏳</div><div style="font-size: 0.8rem; font-weight: 700; color: var(--brand-blue);">3. Screening</div><div style="font-size: 0.7rem; color: var(--brand-blue);">Sedang Berjalan</div></div>
+              <div style="opacity: 0.4;"><div style="font-size: 1.25rem;">⚪</div><div style="font-size: 0.8rem; font-weight: 700;">4. Review</div><div style="font-size: 0.7rem;">Menunggu</div></div>
+              <div style="opacity: 0.4;"><div style="font-size: 1.25rem;">⚪</div><div style="font-size: 0.8rem; font-weight: 700;">5. Finalis</div><div style="font-size: 0.7rem;">Menunggu</div></div>
+              <div style="opacity: 0.4;"><div style="font-size: 1.25rem;">⚪</div><div style="font-size: 0.8rem; font-weight: 700;">6. Pemenang</div><div style="font-size: 0.7rem;">Menunggu</div></div>
+            </div>
+          </div>
+
+          <!-- Feedback / Catatan Reviewer (PRD Sec 9) -->
+          <div style="background: var(--status-warning-bg); border: 1px solid var(--status-warning-border); padding: 1.25rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem;">
+            <div style="font-weight: 700; color: var(--status-warning-text); font-size: 0.9rem;">📝 Permintaan Perbaikan dari Reviewer / Admin:</div>
+            <p style="font-size: 0.8125rem; color: var(--status-warning-text); margin-top: 0.35rem; line-height: 1.5;">
+              Naskah terverifikasi orisinal (Similarity 15%). Harap mengunggah lampiran video demo pengujian pada lini cetak sebelum tanggal 20 Maret 2025.
+            </p>
+            <div style="margin-top: 0.75rem;">
+              <button class="btn btn-warning btn-sm" style="background: #D97706; color: #FFF;" onclick="alert('Form revisi dibuka!');">✏️ Lengkapi / Perbaiki Berkas</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           6. VIEW: REPOSITORY IAKA — PRD SEC 10 (ADMIN)
+           ==================================================================== -->
+      <div id="view-repository" class="page-container">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <div>
+              <h2 style="font-size: 1.5rem; font-weight: 800;">Halaman 3 — Repository Innovation / Kaizen</h2>
+              <p style="font-size: 0.875rem; color: var(--text-secondary);">Pusat monitoring seluruh data proposal, file, status lomba, dan status implementasi</p>
+            </div>
+            <span class="badge badge-purple">Admin Module</span>
+          </div>
+
+          <!-- 6 KPI Sesuai PRD Sec 10 -->
+          <div class="grid-6" style="margin-bottom: 1.5rem;">
+            <div class="card" style="text-align: center; padding: 1rem;"><div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">TOTAL PROPOSAL</div><div style="font-size: 1.5rem; font-weight: 900;">1,248</div></div>
+            <div class="card" style="text-align: center; padding: 1rem;"><div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">TOTAL FILE</div><div style="font-size: 1.5rem; font-weight: 900;">3,420</div></div>
+            <div class="card" style="text-align: center; padding: 1rem;"><div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">TOTAL PEMENANG</div><div style="font-size: 1.5rem; font-weight: 900; color: var(--gold);">186</div></div>
+            <div class="card" style="text-align: center; padding: 1rem;"><div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">IMPLEMENTED</div><div style="font-size: 1.5rem; font-weight: 900; color: var(--status-success);">412</div></div>
+            <div class="card" style="text-align: center; padding: 1rem;"><div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">REPLICATED</div><div style="font-size: 1.5rem; font-weight: 900; color: var(--brand-blue);">186</div></div>
+            <div class="card" style="text-align: center; padding: 1rem;"><div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">BELUM LENGKAP</div><div style="font-size: 1.5rem; font-weight: 900; color: var(--status-danger);">24</div></div>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.8125rem; text-align: left;">
+            <thead>
+              <tr style="background: #F8FAFC; border-bottom: 2px solid var(--border-light);">
+                <th style="padding: 0.6rem;">TAHUN</th>
+                <th style="padding: 0.6rem;">ID PROPOSAL</th>
+                <th style="padding: 0.6rem;">JUDUL</th>
+                <th style="padding: 0.6rem;">UNIT PENGUSUL</th>
+                <th style="padding: 0.6rem;">STATUS LOMBA</th>
+                <th style="padding: 0.6rem;">STATUS IMPLEMENTASI</th>
+                <th style="padding: 0.6rem;">KELENGKAPAN</th>
+                <th style="padding: 0.6rem;">AKSI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border-light);">
+                <td style="padding: 0.6rem;">2024</td>
+                <td style="padding: 0.6rem; font-family: var(--font-code); font-weight: 700;">IAKA-2024-045</td>
+                <td style="padding: 0.6rem; font-weight: 600;">Optimasi Parameter Reaksi Kertas Security</td>
+                <td style="padding: 0.6rem;">Divisi Produksi Kertas</td>
+                <td style="padding: 0.6rem;"><span class="badge badge-success">Pemenang Juara 1</span></td>
+                <td style="padding: 0.6rem;"><span class="badge badge-success">Replicated</span></td>
+                <td style="padding: 0.6rem; font-weight: 700;">100%</td>
+                <td style="padding: 0.6rem;"><button class="btn btn-outline btn-sm" onclick="openPublicMetadata('IAKA-2024-045')">Detail</button></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-light);">
+                <td style="padding: 0.6rem;">2025</td>
+                <td style="padding: 0.6rem; font-family: var(--font-code); font-weight: 700;">IAKA-2025-003</td>
+                <td style="padding: 0.6rem; font-weight: 600;">AI-Powered Defect Detection Intaglio</td>
+                <td style="padding: 0.6rem;">Divisi Produksi Uang RI</td>
+                <td style="padding: 0.6rem;"><span class="badge badge-warning">Review</span></td>
+                <td style="padding: 0.6rem;"><span class="badge badge-info">Pilot</span></td>
+                <td style="padding: 0.6rem; font-weight: 700;">85%</td>
+                <td style="padding: 0.6rem;"><button class="btn btn-outline btn-sm" onclick="openPublicMetadata('IAKA-2025-003')">Detail</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           7. VIEW: PENILAIAN & PEMENANG — PRD SEC 11 (ADMIN / DEWAN JURI)
+           ==================================================================== -->
+      <div id="view-evaluation" class="page-container">
+        <div class="grid-2">
+          <!-- Scoring Rubric Pane -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+              <h2 style="font-size: 1.25rem; font-weight: 800;">Halaman 4 — Rubrik Penilaian Dewan Juri</h2>
+              <span class="badge badge-purple">Sidang Pleno</span>
+            </div>
+            <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Proposal: <strong>IAKA-2025-003 (AI-Powered Defect Detection)</strong></p>
+
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem;">
+                  <span>1. Orisinalitas & Kebaruan Ide (Bobot 25%)</span>
+                  <span id="scoreVal1" style="color: var(--brand-violet); font-weight: 800;">90</span>
+                </div>
+                <input type="range" min="1" max="100" value="90" style="width: 100%;" oninput="calcJuryScore()" id="slider1" />
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem;">
+                  <span>2. Kelayakan Implementasi Teknis (Bobot 25%)</span>
+                  <span id="scoreVal2" style="color: var(--brand-violet); font-weight: 800;">92</span>
+                </div>
+                <input type="range" min="1" max="100" value="92" style="width: 100%;" oninput="calcJuryScore()" id="slider2" />
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem;">
+                  <span>3. Dampak Finansial & Cost Saving (Bobot 30%)</span>
+                  <span id="scoreVal3" style="color: var(--brand-violet); font-weight: 800;">95</span>
+                </div>
+                <input type="range" min="1" max="100" value="95" style="width: 100%;" oninput="calcJuryScore()" id="slider3" />
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem;">
+                  <span>4. Keberlanjutan & Replikasi (Bobot 20%)</span>
+                  <span id="scoreVal4" style="color: var(--brand-violet); font-weight: 800;">88</span>
+                </div>
+                <input type="range" min="1" max="100" value="88" style="width: 100%;" oninput="calcJuryScore()" id="slider4" />
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+              <span style="font-weight: 700;">Skor Tertimbang Total:</span>
+              <span id="totalJuryScore" style="font-size: 1.75rem; font-weight: 900; color: var(--brand-violet); font-family: var(--font-heading);">91.6 / 100</span>
+            </div>
+            <button class="btn btn-violet btn-lg" style="width: 100%; margin-top: 1rem;" onclick="alert('Penilaian sidang pleno terkunci dan tersimpan!');">Kirim Penilaian Sidang Pleno</button>
+          </div>
+
+          <!-- Top 10 Leaderboard Sesuai PRD Sec 11 -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <h2 style="font-size: 1.25rem; font-weight: 800;">🏆 Top Proposal & Klasemen</h2>
+              <button class="btn btn-outline btn-sm" onclick="alert('Rekap Penilaian diexport ke Excel!');">📊 Export Rekap</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--gold-bg); border-radius: var(--radius-sm); border: 1px solid var(--gold);">
+                <div>
+                  <div style="font-weight: 800;">#1 Optimasi Parameter Kertas Security</div>
+                  <div style="font-size: 0.75rem; color: var(--text-secondary);">Tim Kertas Prima • Divisi Produksi Kertas</div>
+                </div>
+                <span style="font-weight: 900; font-size: 1.15rem; color: var(--gold);">96.8</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--silver-bg); border-radius: var(--radius-sm); border: 1px solid var(--silver);">
+                <div>
+                  <div style="font-weight: 800;">#2 Tracking Logistik Berbasis IoT</div>
+                  <div style="font-size: 0.75rem; color: var(--text-secondary);">Tim Smart Logistics • Divisi Logistik</div>
+                </div>
+                <span style="font-weight: 900; font-size: 1.15rem; color: var(--text-secondary);">94.2</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--bronze-bg); border-radius: var(--radius-sm); border: 1px solid var(--bronze);">
+                <div>
+                  <div style="font-weight: 800;">#3 Penghematan Energi HVAC Gedung</div>
+                  <div style="font-size: 0.75rem; color: var(--text-secondary);">Tim Efisiensi Energi • Divisi Fasilitas</div>
+                </div>
+                <span style="font-weight: 900; font-size: 1.15rem; color: var(--bronze);">91.5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           8. VIEW: COMPLIANCE & SIMILARITY CHECK — PRD SEC 12 (ADMIN / REVIEWER)
+           ==================================================================== -->
+      <div id="view-compliance" class="page-container">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 800;">Halaman 5 — Compliance & Similarity Check</h2>
+            <span class="badge badge-info">Admin Reviewer</span>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Deteksi potensi kemiripan proposal, kelengkapan berkas, dan review queue</p>
+
+          <!-- Perbandingan Proposal A vs B Sesuai PRD Sec 12.1 -->
+          <div class="grid-2" style="background: #F8FAFC; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); margin-bottom: 2rem;">
+            <div>
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--brand-blue); text-transform: uppercase;">Proposal A (Yang Diajukan)</div>
+              <h3 style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0;">AI-Powered Defect Detection pada Lini Cetak Intaglio</h3>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Kode: IAKA-2025-003 • Inovator: Tim Digital Vision</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--brand-violet); text-transform: uppercase;">Proposal B (Kandidat Pembanding)</div>
+              <h3 style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0;">Inspeksi Visual Otomatis Uang Kertas Kertas Cetak</h3>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Kode: IAKA-2022-019 • Inovator: Tim QA Cetak</div>
+            </div>
+          </div>
+
+          <!-- Similarity Score & Actions Sesuai PRD Sec 12.2 & 12.3 -->
+          <div class="grid-3" style="margin-bottom: 2rem;">
+            <div class="card" style="text-align: center; border-left: 4px solid var(--status-success);">
+              <div style="font-size: 2.25rem; font-weight: 900; color: var(--status-success);">15%</div>
+              <div style="font-size: 0.8125rem; font-weight: 700;">Similarity Score</div>
+              <span class="badge badge-success" style="margin-top: 0.35rem;">Similarity Rendah (0–39%)</span>
+            </div>
+            <div class="card" style="grid-column: span 2;">
+              <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">Matched Keywords & Konteks Relevan:</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem;">
+                <span class="badge badge-neutral">deteksi cacat cetak</span>
+                <span class="badge badge-neutral">computer vision</span>
+                <span class="badge badge-neutral">kamera high-speed</span>
+                <span class="badge badge-neutral">lini intaglio</span>
+              </div>
+              <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-primary btn-sm" onclick="alert('Proposal disetujui lolos screening compliance!')">✅ Setujui Lolos Screening</button>
+                <button class="btn btn-secondary btn-sm" onclick="alert('Permintaan klarifikasi dikirim ke inovator!')">Minta Klarifikasi Inovator</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           9. VIEW: IMPLEMENTATION / REPLICATION — PRD SEC 13 (ADMIN)
+           ==================================================================== -->
+      <div id="view-implementation" class="page-container">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 800;">Halaman 6 — Implementation / Replication</h2>
+            <span class="badge badge-success">Khusus Admin</span>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Monitoring rollout inovasi, evidence, benefit finansial, dan replikasi lintas divisi</p>
+
+          <!-- Pipeline Stepper Sesuai PRD Sec 13 -->
+          <div style="background: #F8FAFC; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); margin-bottom: 1.5rem;">
+            <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.75rem;">PIPELINE IMPLEMENTASI PABRIK:</div>
+            <div class="grid-5" style="text-align: center;">
+              <div><div style="font-size: 1.25rem;">📝</div><div style="font-size: 0.8rem; font-weight: 700;">Planned</div></div>
+              <div><div style="font-size: 1.25rem;">🔬</div><div style="font-size: 0.8rem; font-weight: 700; color: var(--brand-blue);">Pilot (Aktif)</div></div>
+              <div><div style="font-size: 1.25rem;">🚀</div><div style="font-size: 0.8rem; font-weight: 700;">Rollout</div></div>
+              <div><div style="font-size: 1.25rem;">🔄</div><div style="font-size: 0.8rem; font-weight: 700; color: var(--status-success);">Replicated</div></div>
+              <div><div style="font-size: 1.25rem;">🏁</div><div style="font-size: 0.8rem; font-weight: 700;">Closed</div></div>
+            </div>
+          </div>
+
+          <div class="card" style="background: #FFF; border: 1px solid var(--border-light);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <span class="badge badge-success">Status: Replicated Lintas Unit</span>
+              <span style="font-weight: 800; color: var(--status-success);">Benefit: Rp 1.45 Miliar/tahun</span>
+            </div>
+            <h3 style="font-size: 1.05rem; font-weight: 700;">Optimasi Parameter Reaksi pada Proses Produksi Kertas Security</h3>
+            <p style="font-size: 0.8125rem; color: var(--text-secondary);">Unit Asal: Divisi Produksi Kertas • Unit Penerap: Divisi Produksi Kertas & Percetakan Dokumen</p>
+            <div style="margin-top: 1rem; font-size: 0.78125rem;">
+              <strong>Evidence Checklist Terverifikasi:</strong>
+              <div style="display: flex; gap: 1rem; margin-top: 0.35rem;">
+                <span>✅ Berita Acara Modifikasi</span>
+                <span>✅ Uji Mutu Lini Pabrik</span>
+                <span>✅ Sertifikat Replikasi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           10. VIEW: LAPORAN & ANALISA — PRD SEC 14 (ADMIN)
+           ==================================================================== -->
+      <div id="view-reports" class="page-container">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <div>
+              <h2 style="font-size: 1.5rem; font-weight: 800;">Halaman 7 — Laporan & Analisa Eksekutif</h2>
+              <p style="font-size: 0.875rem; color: var(--text-secondary);">Insight historis, ROI finansial, dan data analitis program IAKA</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-outline btn-sm" onclick="alert('Export PDF dimulai!');">📄 Export PDF</button>
+              <button class="btn btn-secondary btn-sm" onclick="alert('Export Excel dieksekusi!');">📊 Export Excel</button>
+              <button class="btn btn-primary btn-sm" onclick="alert('Share link dibuat: https://iaka.peruri.co.id/share/report/token_valid_7d');">🔗 Share Link</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 2rem;">
+            <div class="card" style="background: #EFF6FF; border-color: #BFDBFE;">
+              <div style="font-size: 0.8125rem; color: var(--brand-blue); font-weight: 700;">TOTAL COST SAVING BENEFIT</div>
+              <div style="font-size: 2rem; font-weight: 900; color: var(--brand-blue); margin: 0.25rem 0;">Rp 18.5 M</div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">Akumulasi efisiensi biaya riil</div>
+            </div>
+            <div class="card" style="background: #ECFDF5; border-color: #A7F3D0;">
+              <div style="font-size: 0.8125rem; color: var(--status-success-text); font-weight: 700;">AVERAGE ROI MULTIPLIER</div>
+              <div style="font-size: 2rem; font-weight: 900; color: var(--status-success-text); margin: 0.25rem 0;">8.4x</div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">Pengembalian investasi inovasi</div>
+            </div>
+            <div class="card" style="background: #F5F3FF; border-color: #DDD6FE;">
+              <div style="font-size: 0.8125rem; color: var(--brand-violet); font-weight: 700;">PARTISIPASI UNIT KERJA</div>
+              <div style="font-size: 2rem; font-weight: 900; color: var(--brand-violet); margin: 0.25rem 0;">92%</div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">Divisi aktif mengirimkan karya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           11. VIEW: ARSIP DOKUMEN — PRD SEC 15 (ADMIN)
+           ==================================================================== -->
+      <div id="view-archive" class="page-container">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 800;">Halaman 8 — Arsip Dokumen Terproteksi</h2>
+            <span class="badge badge-info">Admin Archive</span>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Penyimpanan berkas Makalah PDF & Slide Deck dengan stempel hash integritas SHA-256</p>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-weight: 700;">📄 Makalah_Optimasi_Parameter_Kertas_Security.pdf</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-code);">Versi v2.0 • SHA-256: d8a9f0e1c2b3a4d5e6f7a8b9c0d1e2f3... (4.2 MB)</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="alert('Mengunduh arsip terverifikasi...');">📥 Unduh Arsip</button>
+            </div>
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-weight: 700;">📊 Slide_Deck_Tracking_Logistik_IoT.pptx</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-code);">Versi v1.0 • SHA-256: a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6... (8.5 MB)</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="alert('Mengunduh arsip terverifikasi...');">📥 Unduh Arsip</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           12. VIEW: MASTER DATA, SYNC & BACKUP — PRD SEC 16 (ADMIN IT)
+           ==================================================================== -->
+      <div id="view-master" class="page-container">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 800;">Halaman 9 — Master Data, Sync & Backup</h2>
+            <span class="badge badge-danger">Superadmin / Admin IT</span>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Konfigurasi referensi data, koneksi SAP HR Directory, dan enkripsi snapshot AES-256</p>
+
+          <div class="grid-3" style="margin-bottom: 2rem;">
+            <div class="card" style="text-align: center;">
+              <div style="font-size: 2rem; margin-bottom: 0.25rem;">📂</div>
+              <h3 style="font-size: 1rem; font-weight: 700;">8 Kelompok Master Data</h3>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem;">Tema (9), Kategori (5), Unit (18), Periode (12)</p>
+              <button class="btn btn-outline btn-sm">Kelola Entitas</button>
+            </div>
+            <div class="card" style="text-align: center;">
+              <div style="font-size: 2rem; margin-bottom: 0.25rem;">🔄</div>
+              <h3 style="font-size: 1rem; font-weight: 700;">SAP HR Directory Sync</h3>
+              <p style="font-size: 0.75rem; color: var(--status-success); font-weight: 700; margin-bottom: 0.75rem;">Status: Terhubung Aktif</p>
+              <button class="btn btn-primary btn-sm" onclick="alert('Sinkronisasi SAP HR dimulai!');">Sync Now</button>
+            </div>
+            <div class="card" style="text-align: center;">
+              <div style="font-size: 2rem; margin-bottom: 0.25rem;">💾</div>
+              <h3 style="font-size: 1rem; font-weight: 700;">Backup AES-256 (RPO 24h)</h3>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem;">RTO 4 Jam • Snapshot Harian</p>
+              <button class="btn btn-secondary btn-sm" onclick="alert('Snapshot database dibuat!');">Backup Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           13. VIEW: PENGATURAN SISTEM (9 BAGIAN VERTIKAL) — PRD SEC 17
+           ==================================================================== -->
+      <div id="view-settings" class="page-container">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 800;">Halaman 10 — Pengaturan Admin (9 Bagian Vertikal)</h2>
+            <span class="badge badge-danger">Superadmin Access</span>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Satu halaman vertikal konfigurasi sistem dengan anchor navigasi</p>
+
+          <!-- Sticky Anchor Navigation Bar Sesuai PRD Sec 17 -->
+          <div class="settings-nav-sticky">
+            <a href="#sec-1" class="btn btn-outline btn-sm">1. Umum</a>
+            <a href="#sec-2" class="btn btn-outline btn-sm">2. Workflow</a>
+            <a href="#sec-3" class="btn btn-outline btn-sm">3. Dokumen</a>
+            <a href="#sec-4" class="btn btn-outline btn-sm">4. Similarity</a>
+            <a href="#sec-5" class="btn btn-outline btn-sm">5. Penilaian</a>
+            <a href="#sec-6" class="btn btn-outline btn-sm">6. Notifikasi</a>
+            <a href="#sec-7" class="btn btn-outline btn-sm">7. Branding</a>
+            <a href="#sec-8" class="btn btn-outline btn-sm">8. Akses/RBAC</a>
+            <a href="#sec-9" class="btn btn-outline btn-sm">9. Log Audit</a>
+          </div>
+
+          <!-- Section 1: Pengaturan Umum -->
+          <div id="sec-1" class="card" style="background: #F8FAFC; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">1. Pengaturan Umum</h3>
+            <div class="grid-2">
+              <input type="text" class="form-control" value="Nama Sistem: IAKA HUB 360°" />
+              <input type="text" class="form-control" value="Zona Waktu: Asia/Jakarta (UTC+07:00)" />
+            </div>
+          </div>
+
+          <!-- Section 2: Workflow Lomba -->
+          <div id="sec-2" class="card" style="background: #F8FAFC; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">2. Workflow Lomba</h3>
+            <p style="font-size: 0.8125rem; color: var(--text-secondary);">Tahap Default: Draft → Submitted → Screening/Compliance → Review → Finalis → Pemenang</p>
+          </div>
+
+          <!-- Section 3: Ketentuan Dokumen & Upload -->
+          <div id="sec-3" class="card" style="background: #F8FAFC; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">3. Ketentuan Dokumen & Upload</h3>
+            <div class="grid-2">
+              <input type="text" class="form-control" value="Ukuran Default: 20 MB per file" />
+              <input type="text" class="form-control" value="Format Ekstensi: .pdf, .pptx, .xlsx, .docx" />
+            </div>
+          </div>
+
+          <!-- Section 4: Parameter Similarity & Compliance -->
+          <div id="sec-4" class="card" style="background: #F8FAFC; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">4. Parameter Similarity & Compliance</h3>
+            <div class="grid-3">
+              <input type="text" class="form-control" value="Tinggi: 70–100 (Wajib Review)" />
+              <input type="text" class="form-control" value="Sedang: 40–69 (Review Sesuai Kebijakan)" />
+              <input type="text" class="form-control" value="Rendah: 0–39" />
+            </div>
+          </div>
+
+          <!-- Section 5: Konfigurasi Penilaian -->
+          <div id="sec-5" class="card" style="background: #F8FAFC; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">5. Konfigurasi Penilaian</h3>
+            <p style="font-size: 0.8125rem; color: var(--text-secondary);">Bobot Rubrik: Orisinalitas (25%), Teknis (25%), Finansial (30%), Replikasi (20%)</p>
+          </div>
+
+          <!-- Section 6: Notifikasi & Template Pesan -->
+          <div id="sec-6" class="card" style="background: #F8FAFC; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">6. Notifikasi & Template Pesan</h3>
+            <div class="grid-2">
+              <input type="text" class="form-control" value="SMTP Host: mail.peruri.co.id" />
+              <input type="text" class="form-control" value="Sender: noreply-iaka@peruri.co.id" />
+            </div>
+          </div>
+
+          <!-- Section 7: Branding & Watermark -->
+          <div id="sec-7" class="card" style="background: #F8FAFC; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">7. Branding & Watermark</h3>
+            <input type="text" class="form-control" value="Watermark Text: PERURI RAHASIA • HAK CIPTA DILINDUNGI" />
+          </div>
+
+          <!-- Section 8: Akses & Role Management -->
+          <div id="sec-8" class="card" style="background: #F8FAFC; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">8. Akses & Role Management</h3>
+            <p style="font-size: 0.8125rem; color: var(--text-secondary);">RBAC Permissions: view, create, edit, submit, review, score, finalize, download, archive, restore</p>
+          </div>
+
+          <!-- Section 9: Log Audit & Keamanan -->
+          <div id="sec-9" class="card" style="background: #F8FAFC; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">9. Log Audit & Keamanan</h3>
+            <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-code);">
+              [2026-08-19 21:30:00] USR-005 (Fajar Nugraha) — UPDATE_SETTINGS_ALL — Status: SUCCESS
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+            <button class="btn btn-primary btn-lg" onclick="alert('Seluruh 9 bagian pengaturan berhasil disimpan!')">💾 Simpan Seluruh 9 Bagian Pengaturan</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Detail Metadata Public Modal Sesuai PRD Sec 7 -->
+  <div class="modal-overlay" id="publicMetaModal" onclick="closePublicMetadata()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.15rem; font-weight: 700;" id="modalMetaTitle">Detail Metadata Proposal</h3>
+          <span class="badge badge-success" id="modalMetaStatus">Public Approved</span>
+        </div>
+        <button onclick="closePublicMetadata()" style="font-size: 1.25rem; color: var(--text-muted);">✕</button>
+      </div>
+      <div style="padding: 1.5rem;">
+        <div style="margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">JUDUL PROPOSAL:</div>
+          <div style="font-size: 1.05rem; font-weight: 800; color: var(--text-primary);" id="metaJudul">Optimasi Parameter Reaksi pada Proses Produksi Kertas Security</div>
+        </div>
+        <div class="grid-2" style="margin-bottom: 1rem; font-size: 0.8125rem;">
+          <div><strong>Tahun:</strong> <span id="metaTahun">2024</span></div>
+          <div><strong>Tema / Kategori:</strong> <span id="metaTema">Produksi</span></div>
+          <div><strong>Unit Pengusul:</strong> <span id="metaUnit">Divisi Produksi Kertas</span></div>
+          <div><strong>Inovator / Tim:</strong> <span id="metaTim">Tim Kertas Prima</span></div>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">RINGKASAN INOVASI:</div>
+          <p style="font-size: 0.8125rem; color: var(--text-secondary);" id="metaRingkasan">Peningkatan yield produksi kertas sekuriti hingga 98.4% dan reduksi scrap limbah.</p>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">DAFTAR FILE DAPAT DIUNDUH:</div>
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.35rem;">
+            <button class="btn btn-primary btn-sm" onclick="alert('Mengunduh file resmi...');">📥 Unduh Makalah PDF</button>
+            <button class="btn btn-secondary btn-sm" onclick="alert('Mengunduh slide deck...');">📥 Unduh Slide Deck PPTX</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Document Preview Modal -->
+  <div class="modal-overlay" id="docPreviewModal" onclick="closeDocPreview()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.15rem; font-weight: 700;" id="modalDocTitle">Preview Dokumen</h3>
+          <span class="badge badge-info" id="modalDocFilename">Berkas</span>
+        </div>
+        <button onclick="closeDocPreview()" style="font-size: 1.25rem; color: var(--text-muted);">✕</button>
+      </div>
+      <div style="padding: 2rem; text-align: center;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">📄</div>
+        <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Dokumen Internal Terverifikasi</h4>
+        <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+          Berkas digital tersimpan aman dalam repositori terenkripsi IAKA HUB 360°.
+        </p>
+        <button class="btn btn-primary" onclick="alert('Mengunduh berkas...'); closeDocPreview();">Unduh Berkas Lengkap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role-Based Access Control (RBAC) Interactive Script -->
+  <script>
+    const USER_PROFILES = {
+      innovator: {
+        role: 'innovator',
+        name: 'Andi Pratama, S.T.',
+        npk: '108422',
+        roleLabel: 'Inovator (Ketua Tim)',
+        unit: 'Divisi Produksi Uang RI',
+        avatar: 'AP',
+        badgeColor: '#0052CC',
+        scopeDesc: 'Pengajuan Proposal & Monitoring Status',
+        allowedViews: ['view-dashboard', 'view-submit', 'view-monitoring']
+      },
+      jury: {
+        role: 'jury',
+        name: 'Dr. Ir. Hendro Wicaksono, M.Sc.',
+        npk: '104519',
+        roleLabel: 'Dewan Juri IAKA',
+        unit: 'Direktorat Operasi',
+        avatar: 'HW',
+        badgeColor: '#6C5CE7',
+        scopeDesc: 'Penilaian Rubrik 4 Kriteria & Klasemen Pemenang',
+        allowedViews: ['view-dashboard', 'view-evaluation']
+      },
+      reviewer: {
+        role: 'reviewer',
+        name: 'Dr. Pratomo, S.Kom., M.T.',
+        npk: '106830',
+        roleLabel: 'Reviewer Compliance & Screening',
+        unit: 'Divisi Pengawasan Internal & Mutu',
+        avatar: 'PR',
+        badgeColor: '#3B82F6',
+        scopeDesc: 'Screening Administrasi & AI Similarity Check',
+        allowedViews: ['view-dashboard', 'view-monitoring', 'view-repository', 'view-compliance']
+      },
+      admin_psp: {
+        role: 'admin_psp',
+        name: 'Bambang Hariyanto, S.E.',
+        npk: '102144',
+        roleLabel: 'Admin PSP (Pengembangan Sistem)',
+        unit: 'Divisi PSP PERURI',
+        avatar: 'BH',
+        badgeColor: '#E84393',
+        scopeDesc: 'Manajemen Repositori, Rollout, Laporan & Arsip',
+        allowedViews: ['view-dashboard', 'view-repository', 'view-implementation', 'view-reports', 'view-archive']
+      },
+      admin_it: {
+        role: 'admin_it',
+        name: 'Fajar Nugraha, S.Kom.',
+        npk: '101007',
+        roleLabel: 'Admin IT (Super Administrator)',
+        unit: 'Divisi IT Enterprise',
+        avatar: 'FN',
+        badgeColor: '#10B981',
+        scopeDesc: 'Akses Penuh Semua Modul, Master Data & Pengaturan',
+        allowedViews: ['view-dashboard', 'view-submit', 'view-monitoring', 'view-repository', 'view-evaluation', 'view-compliance', 'view-implementation', 'view-reports', 'view-archive', 'view-master', 'view-settings']
+      },
+      public: {
+        role: 'public',
+        name: 'Tamu Publik Internal',
+        npk: 'GUEST',
+        roleLabel: 'Karyawan Umum (Non-Login)',
+        unit: 'PERURI Internal',
+        avatar: 'PB',
+        badgeColor: '#94A3B8',
+        scopeDesc: 'Katalog Inovasi Publik & Informasi Umum',
+        allowedViews: ['view-dashboard']
+      }
+    };
+
+    // Full Menu Definition
+    const ALL_MENU_ITEMS = [
+      { id: 'view-dashboard', label: '1. Dashboard IAKA', sublabel: 'Katalog Inovasi Terbuka', icon: '🏠', roles: ['public', 'innovator', 'jury', 'reviewer', 'admin_psp', 'admin_it'] },
+      { id: 'view-submit', label: '2. Submit Proposal', sublabel: 'Formulir Pengajuan Inovasi', icon: '🚀', roles: ['innovator', 'admin_it'] },
+      { id: 'view-monitoring', label: '2B. Monitoring Status', sublabel: 'Pelacakan Pipeline & Berkas', icon: '📈', roles: ['innovator', 'reviewer', 'admin_it'] },
+      { id: 'view-repository', label: '3. Repository IAKA', sublabel: 'Kelola Arsip & Repositori', icon: '🗄️', roles: ['reviewer', 'admin_psp', 'admin_it'] },
+      { id: 'view-evaluation', label: '4. Penilaian & Pemenang', sublabel: 'Skor Rubrik & Klasemen', icon: '🏆', roles: ['jury', 'admin_it'] },
+      { id: 'view-compliance', label: '5. Compliance & Similarity', sublabel: 'Pemeriksaan Orisinalitas AI', icon: '🛡️', roles: ['reviewer', 'admin_it'] },
+      { id: 'view-implementation', label: '6. Implementasi & Replikasi', sublabel: 'Monitoring Rollout Pabrik', icon: '⚙️', roles: ['admin_psp', 'admin_it'] },
+      { id: 'view-reports', label: '7. Laporan & Analisa', sublabel: 'Statistik & Finansial ROI', icon: '📊', roles: ['admin_psp', 'admin_it'] },
+      { id: 'view-archive', label: '8. Arsip Dokumen', sublabel: 'Penyimpanan & SHA-256', icon: '📦', roles: ['admin_psp', 'admin_it'] },
+      { id: 'view-master', label: '9. Master Data & Sync', sublabel: 'Integrasi SAP & Backup', icon: '📂', roles: ['admin_it'] },
+      { id: 'view-settings', label: '10. Pengaturan Sistem', sublabel: '9 Bagian Konfigurasi', icon: '⚙️', roles: ['admin_it'] }
+    ];
+
+    let currentActiveRole = 'innovator';
+    let currentView = 'view-dashboard';
+
+    function selectAndLogin(roleKey) {
+      currentActiveRole = roleKey;
+      const user = USER_PROFILES[roleKey];
+      if (!user) return;
+
+      // Update Header Profile Chip
+      document.getElementById('userName').innerText = user.name;
+      document.getElementById('userAvatar').innerText = user.avatar;
+      document.getElementById('userAvatar').style.backgroundColor = user.badgeColor;
+      document.getElementById('userRoleBadge').innerText = (user.npk !== 'GUEST' ? 'NP: ' + user.npk + ' • ' : '') + user.roleLabel;
+      document.getElementById('userRoleBadge').style.color = user.badgeColor;
+
+      // Update Sidebar Role Status
+      document.getElementById('sidebarRoleStatus').innerText = '● ' + user.roleLabel.toUpperCase().split(' ')[0];
+      document.getElementById('sidebarRoleStatus').style.color = user.badgeColor;
+      document.getElementById('roleScopeDesc').innerText = user.scopeDesc;
+
+      // Render Filtered Navigation Menus
+      renderSidebarMenu();
+
+      // Switch to Dashboard
+      switchView('view-dashboard');
+
+      alert('Berhasil beralih akun!\nPeran Aktif: ' + user.roleLabel + '\nHak Akses: ' + user.scopeDesc);
+    }
+
+    function renderSidebarMenu() {
+      const navList = document.getElementById('sidebarNavList');
+      const quickSelect = document.getElementById('quickViewSelect');
+      const user = USER_PROFILES[currentActiveRole];
+
+      navList.innerHTML = '';
+      quickSelect.innerHTML = '';
+
+      ALL_MENU_ITEMS.forEach(item => {
+        if (item.roles.includes(currentActiveRole)) {
+          // Sidebar Button
+          const btn = document.createElement('button');
+          btn.className = 'nav-btn' + (item.id === currentView ? ' active' : '');
+          btn.onclick = function () { switchView(item.id, btn); };
+          btn.innerHTML = `<span class="icon">${item.icon}</span> <div>${item.label}<span class="sublabel">${item.sublabel}</span></div>`;
+          navList.appendChild(btn);
+
+          // Quick Select Option
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          opt.innerText = item.label;
+          if (item.id === currentView) opt.selected = true;
+          quickSelect.appendChild(opt);
+        }
+      });
+    }
+
+    function switchView(viewId, clickedBtn) {
+      const user = USER_PROFILES[currentActiveRole];
+
+      // RBAC Permission Check
+      if (viewId !== 'view-login' && viewId !== 'view-register' && !user.allowedViews.includes(viewId)) {
+        document.querySelectorAll('.page-container').forEach(el => el.classList.remove('active-view'));
+        document.getElementById('view-access-denied').classList.add('active-view');
+        document.getElementById('deniedRoleName').innerText = user.roleLabel;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      currentView = viewId;
+      document.querySelectorAll('.page-container').forEach(el => el.classList.remove('active-view'));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active-view');
+
+      // Update sidebar active buttons
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      if (clickedBtn) {
+        clickedBtn.classList.add('active');
+      }
+
+      // Update quick switcher dropdown value
+      const select = document.getElementById('quickViewSelect');
+      if (select) select.value = viewId;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('mainSidebar');
+      if (sb) sb.classList.toggle('collapsed');
+    }
+
+    function calcJuryScore() {
+      const s1 = Number(document.getElementById('slider1').value);
+      const s2 = Number(document.getElementById('slider2').value);
+      const s3 = Number(document.getElementById('slider3').value);
+      const s4 = Number(document.getElementById('slider4').value);
+
+      document.getElementById('scoreVal1').innerText = s1;
+      document.getElementById('scoreVal2').innerText = s2;
+      document.getElementById('scoreVal3').innerText = s3;
+      document.getElementById('scoreVal4').innerText = s4;
+
+      const total = (s1 * 0.25) + (s2 * 0.25) + (s3 * 0.30) + (s4 * 0.20);
+      document.getElementById('totalJuryScore').innerText = total.toFixed(1) + ' / 100';
+    }
+
+    function openPublicMetadata(propId) {
+      if (propId === 'IAKA-2024-045') {
+        document.getElementById('metaJudul').innerText = 'Optimasi Parameter Reaksi pada Proses Produksi Kertas Security';
+        document.getElementById('metaTahun').innerText = '2024';
+        document.getElementById('metaTema').innerText = 'Produksi';
+        document.getElementById('metaUnit').innerText = 'Divisi Produksi Kertas';
+        document.getElementById('metaTim').innerText = 'Tim Kertas Prima';
+        document.getElementById('metaRingkasan').innerText = 'Meningkatkan yield produksi kertas sekuriti hingga 98.4% dan mereduksi limbah scrap 15 ton/tahun.';
+      } else if (propId === 'IAKA-2024-022') {
+        document.getElementById('metaJudul').innerText = 'Sistem Tracking Logistik Berbasis IoT untuk Distribusi Produk Security';
+        document.getElementById('metaTahun').innerText = '2024';
+        document.getElementById('metaTema').innerText = 'Logistik';
+        document.getElementById('metaUnit').innerText = 'Divisi Logistik & Pengiriman';
+        document.getElementById('metaTim').innerText = 'Tim Smart Logistics';
+        document.getElementById('metaRingkasan').innerText = 'Monitoring real-time armada pengiriman produk sekuriti dengan sensor IoT terintegrasi.';
+      } else {
+        document.getElementById('metaJudul').innerText = 'AI-Powered Defect Detection pada Lini Cetak Intaglio';
+        document.getElementById('metaTahun').innerText = '2025';
+        document.getElementById('metaTema').innerText = 'Digitalisasi & Otomasi';
+        document.getElementById('metaUnit').innerText = 'Divisi Produksi Uang RI';
+        document.getElementById('metaTim').innerText = 'Tim Digital Vision';
+        document.getElementById('metaRingkasan').innerText = 'Penerapan computer vision untuk deteksi cacat cetak intaglio secara real-time dengan akurasi 99.7%.';
+      }
+      document.getElementById('publicMetaModal').classList.add('active');
+    }
+
+    function closePublicMetadata() {
+      document.getElementById('publicMetaModal').classList.remove('active');
+    }
+
+    function openDocPreview(filename) {
+      document.getElementById('modalDocFilename').innerText = filename;
+      document.getElementById('modalDocTitle').innerText = 'Preview: ' + filename;
+      document.getElementById('docPreviewModal').classList.add('active');
+    }
+
+    function closeDocPreview() {
+      document.getElementById('docPreviewModal').classList.remove('active');
+    }
+
+    // Initialize Default View as Inovator
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebarMenu();
+    });
+  </script>
+</body>
+</html>

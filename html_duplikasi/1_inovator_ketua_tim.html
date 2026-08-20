@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAKA HUB 360° — Khusus Inovator (Ketua Tim)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-navy: #0A192F; --brand-blue: #0052CC; --brand-violet: #6C5CE7;
+      --bg-main: #F4F6FB; --bg-card: #FFFFFF; --border-light: #E2E8F0;
+      --text-primary: #0F172A; --text-secondary: #475569; --text-muted: #94A3B8;
+      --status-success: #10B981; --status-warning: #F59E0B; --status-info: #3B82F6;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+      --font-heading: 'Outfit', sans-serif; --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg-main); color: var(--text-primary); }
+    .header { background: #FFF; border-bottom: 1px solid var(--border-light); padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .sidebar { width: 260px; background: var(--brand-navy); color: #FFF; min-height: 100vh; padding: 1rem 0.5rem; }
+    .nav-btn { width: 100%; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: var(--radius-sm); color: #CBD5E1; text-align: left; margin-bottom: 0.25rem; font-size: 0.85rem; font-weight: 500; border: none; background: none; cursor: pointer; }
+    .nav-btn:hover { background: rgba(255,255,255,0.06); color: #FFF; }
+    .nav-btn.active { background: var(--brand-blue); color: #FFF; font-weight: 700; }
+    .content { flex: 1; padding: 2rem; max-width: 1200px; }
+    .card { background: #FFF; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .btn { padding: 0.625rem 1.25rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.875rem; border: none; cursor: pointer; }
+    .btn-primary { background: var(--brand-blue); color: #FFF; }
+    .btn-outline { border: 1px solid #CBD5E1; background: transparent; color: var(--text-secondary); }
+    .badge { padding: 0.25rem 0.65rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; }
+    .badge-info { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .badge-warning { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .form-control { width: 100%; padding: 0.625rem; border: 1px solid #CBD5E1; border-radius: var(--radius-sm); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  </style>
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+  <!-- Header -->
+  <header class="header">
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.2rem; color: var(--brand-navy);">IAKA HUB 360°</span>
+      <span style="background: #EFEFFD; color: #6C5CE7; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: var(--radius-full);">PERURI</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <div style="width: 28px; height: 28px; border-radius: 50%; background: #0052CC; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;">AP</div>
+      <div>
+        <div style="font-size: 0.8rem; font-weight: 700;">Andi Pratama, S.T.</div>
+        <div style="font-size: 0.65rem; color: var(--brand-blue); font-weight: 700;">NP: 108422 • Inovator (Ketua Tim)</div>
+      </div>
+    </div>
+  </header>
+
+  <div style="display: flex; flex: 1;">
+    <!-- Filtered Sidebar (Inovator Scope) -->
+    <aside class="sidebar">
+      <div style="padding: 0.5rem 1rem 1rem; font-size: 0.75rem; color: #94A3B8; font-weight: 700;">HAK AKSES INOVATOR</div>
+      <button class="nav-btn active" onclick="showTab('tab-dashboard', this)">🏠 Dashboard IAKA</button>
+      <button class="nav-btn" onclick="showTab('tab-submit', this)">🚀 Submit Proposal</button>
+      <button class="nav-btn" onclick="showTab('tab-monitoring', this)">📈 Monitoring Status</button>
+    </aside>
+
+    <main class="content">
+      <!-- 1. Dashboard -->
+      <div id="tab-dashboard" class="tab-pane">
+        <div class="card" style="background: linear-gradient(135deg, #0A192F, #0052CC); color: #FFF;">
+          <h2 style="font-size: 1.5rem; font-weight: 800;">Selamat Datang, Andi Pratama!</h2>
+          <p style="font-size: 0.875rem; color: #BAE6FD; margin-top: 0.35rem;">Portal khusus Inovator untuk mendaftarkan dan memantau status karya inovasi Anda di IAKA 2026.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Karya Inovasi Anda yang Sedang Berjalan</h3>
+          <div style="padding: 1rem; background: #F8FAFC; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge-info">IAKA-2025-003</span>
+              <span class="badge badge-warning">Tahap: Screening Administrasi</span>
+            </div>
+            <h4 style="font-size: 1rem; font-weight: 700; margin: 0.5rem 0;">AI-Powered Defect Detection pada Lini Cetak Intaglio</h4>
+            <p style="font-size: 0.8125rem; color: var(--text-secondary);">Divisi Produksi Uang RI • Kelengkapan Berkas: <strong>85%</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Submit Proposal -->
+      <div id="tab-submit" class="tab-pane" style="display: none;">
+        <div class="card">
+          <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1rem;">🚀 Formulir Pengajuan Proposal Inovasi</h2>
+          <div class="form-group">
+            <label class="form-label">Judul Inovasi</label>
+            <input type="text" class="form-control" placeholder="Masukkan judul karya..." />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Kategori</label>
+              <select class="form-control"><option>Continuous Improvement (CI)</option><option>Breakthrough Innovation</option><option>Kaizen</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Unit Pengusul</label>
+              <input type="text" class="form-control" value="Divisi Produksi Uang RI" readonly />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deskripsi Masalah</label>
+            <textarea class="form-control" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Solusi Inovasi</label>
+            <textarea class="form-control" rows="3"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="alert('Proposal tersimpan ke draft!')">Simpan Draft Proposal</button>
+        </div>
+      </div>
+
+      <!-- 3. Monitoring Status -->
+      <div id="tab-monitoring" class="tab-pane" style="display: none;">
+        <div class="card">
+          <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1rem;">📈 Pelacakan Status & Catatan Reviewer</h2>
+          <div style="background: var(--status-warning-bg); border: 1px solid #FDE68A; padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem;">
+            <div style="font-weight: 700; color: #92400E;">📝 Catatan Reviewer:</div>
+            <div style="font-size: 0.8125rem; color: #92400E; margin-top: 0.25rem;">Orisinalitas terverifikasi (Similarity 15%). Harap mengunggah lampiran video demo.</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
